@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node scripts/check-site.mjs && node --test scripts/site-probe.test.mjs",
+    "refresh": "node scripts/refresh.mjs",
+    "check": "node scripts/check-site.mjs && node --test scripts/*.test.mjs",
     "check:live": "node site-probe.mjs https://concitech.org"
   }
 }

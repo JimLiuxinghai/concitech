@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
 const pages = [
+  { file: 'notes/edition-window.html', route: '/notes/edition-window', minimumText: 1200, ads: true, article: true },
   { file: 'index.html', route: '/', minimumText: 900, ads: true },
   { file: 'notes.html', route: '/notes', minimumText: 1200 },
   { file: 'notes/github-actions-deploy-key.html', route: '/notes/github-actions-deploy-key', minimumText: 1800, ads: true, article: true },
@@ -86,7 +87,7 @@ for (const page of pages) {
 
   for (const href of html.matchAll(/href="(\/[^"]*)"/gi)) {
     const route = routeForHref(href[1]);
-    if (/\.(?:css|png|webp|jpg|jpeg|svg|ico|xml|txt|mjs)$/i.test(route)) {
+    if (/\.(?:css|png|webp|jpg|jpeg|svg|ico|xml|txt|mjs|json)$/i.test(route)) {
       if (!existsSync(resolve(root, route.slice(1)))) fail(page.file, 'missing asset: ' + route);
       continue;
     }
