@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 const root = resolve(import.meta.dirname, '..');
 const pages = [
   { file: 'index.html', route: '/', minimumText: 900, ads: true },
-  { file: 'notes.html', route: '/notes', minimumText: 1200, ads: true },
+  { file: 'notes.html', route: '/notes', minimumText: 1200 },
   { file: 'notes/github-actions-deploy-key.html', route: '/notes/github-actions-deploy-key', minimumText: 1800, ads: true, article: true },
   { file: 'notes/legacy-hexo-static-generation.html', route: '/notes/legacy-hexo-static-generation', minimumText: 1800, ads: true, article: true },
   { file: 'notes/x-media-parser-boundaries.html', route: '/notes/x-media-parser-boundaries', minimumText: 1800, ads: true, article: true },
@@ -86,7 +86,10 @@ for (const page of pages) {
 
   for (const href of html.matchAll(/href="(\/[^"]*)"/gi)) {
     const route = routeForHref(href[1]);
-    if (/\.(?:css|png|webp|jpg|jpeg|svg|ico|xml|txt)$/i.test(route)) continue;
+    if (/\.(?:css|png|webp|jpg|jpeg|svg|ico|xml|txt|mjs)$/i.test(route)) {
+      if (!existsSync(resolve(root, route.slice(1)))) fail(page.file, 'missing asset: ' + route);
+      continue;
+    }
     if (!pageByRoute.has(route)) fail(page.file, `internal link does not resolve to a page: ${href[1]}`);
   }
 
@@ -105,6 +108,10 @@ for (const page of pages) {
   }
 }
 
+const notFound = readFileSync(resolve(root, '404.html'), 'utf8');
+if (!notFound.includes('content="noindex, follow"') || /adsbygoogle|ca-pub-/.test(notFound)) {
+  fail('404.html', 'must be noindex and ad-free');
+}
 const sitemap = readFileSync(resolve(root, 'sitemap.xml'), 'utf8');
 const sitemapUrls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]));
 for (const canonical of canonicalUrls) if (!sitemapUrls.has(canonical)) failures.push(`sitemap.xml: missing ${canonical}`);

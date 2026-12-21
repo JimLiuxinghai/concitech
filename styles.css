@@ -263,6 +263,19 @@ h3 { margin-bottom: 10px; font-size: 1.22rem; letter-spacing: -0.025em; }
 .article-body code { padding: 0.12em 0.36em; border-radius: 5px; background: #eaf4fa; color: #18415d; font-size: 0.9em; }
 .article-body pre { overflow-x: auto; padding: 18px; border-radius: 12px; background: #102436; color: #e7f6ff; }
 .article-body pre code { padding: 0; background: transparent; color: inherit; }
+.article-body { overflow-wrap: anywhere; }
+.probe { margin-block: 26px; padding: clamp(18px, 4vw, 32px); background: #102436; border-radius: 12px; color: white; }
+.probe h3 { margin-top: 0; }
+.probe p, .probe li { color: #d6e8f2; font-size: .94rem; }
+.probe .button { background: #8cf1da; cursor: pointer; }
+.probe .button:disabled { opacity: .65; cursor: wait; }
+.probe .button:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+.probe [role="status"] { margin: 16px 0 0; }
+.probe ul { list-style: none; margin: 12px 0 0; padding: 0; }
+.probe :empty { display: none; }
+.probe li { display: grid; grid-template-columns: 4ch 1fr; gap: 12px; padding-block: 10px; border-top: 1px solid #385368; }
+.probe strong { font-family: ui-monospace, monospace; color: #8cf1da; }
+.probe .warning strong { color: #ffce89; }
 .evidence-list { padding: 20px 22px 20px 40px; border: 1px solid var(--line); border-radius: 12px; background: rgba(225, 245, 255, 0.5); }
 .article-footer { margin-top: 34px; padding-top: 25px; border-top: 1px solid var(--line); }
 .article-footer p { color: var(--muted); font-size: 0.9rem; }

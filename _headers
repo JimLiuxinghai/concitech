@@ -1,0 +1,6 @@
+/docs/*
+  X-Robots-Tag: noindex
+/scripts/*
+  X-Robots-Tag: noindex
+/package.json
+  X-Robots-Tag: noindex

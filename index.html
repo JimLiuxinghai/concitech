@@ -88,40 +88,41 @@
       <section class="hero-grid reveal delay-1" aria-labelledby="page-title">
         <div class="hero-copy">
           <p class="eyebrow"><span class="dot"></span>independent projects · notes</p>
-          <h1 id="page-title">把好奇心，做成真正能用的东西。</h1>
+          <h1 id="page-title">静态站上线了，错链能被发现吗？</h1>
           <p class="lede">
-            Concitech 是 JimLiu 的独立项目站。这里发布我亲自维护的工具、项目背景和开发笔记；不做内容搬运，重点是把一个具体问题讲清楚、做完整。
+            在 Concitech，打错一个文章地址，服务器也曾返回 200 和整张首页。用下面的检查工具跑一次本站，看看正常页面、错误页和抓取文件分别返回什么。你也可以下载同一份脚本检查自己的站点。
           </p>
           <div class="action-row">
-            <a class="button button-primary" href="/notes">阅读开发笔记</a>
-            <a class="button" href="https://github.com/JimLiuxinghai" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="button button-primary" href="/notes/static-site-quality-checks#probe">运行静态站检查</a>
+            <a class="button" href="/notes">阅读全部笔记</a>
           </div>
         </div>
         <aside class="identity-card" aria-label="站点信息">
           <p class="card-kicker">WHO IS BEHIND THIS</p>
           <p class="identity-name">JimLiu</p>
-          <p>独立开发者，持续做面向真实工作流的网页工具、浏览器扩展和技术记录。</p>
-          <a class="text-link" href="/about">了解站点与作者 <span aria-hidden="true">→</span></a>
+          <p>独立开发者。在这里分享维护静态站、浏览器扩展与 AI 日报时遇到的问题和可复用的代码。</p>
+          <a class="text-link" href="/about">关于作者</a> ·
+          <a class="text-link" href="https://github.com/JimLiuxinghai" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </aside>
       </section>
 
       <section class="section-block" aria-labelledby="focus-title">
         <div class="section-heading">
-          <p class="eyebrow"><span class="dot"></span>what this site is for</p>
-          <h2 id="focus-title">从问题出发，而不是为了堆功能。</h2>
+          <p class="eyebrow"><span class="dot"></span>troubleshooting</p>
+          <h2 id="focus-title">从一个故障开始</h2>
         </div>
         <div class="principle-grid">
           <article class="principle">
-            <h3>可复用的工作流</h3>
-            <p>项目从自己的工作习惯出发：收集信息、整理内容、保留上下文，再把重复步骤尽量交给工具。</p>
+            <h3><a href="/notes/clipboard-fallbacks">复制成功，格式却丢了</a></h3>
+            <p>在纯文本编辑器和富文本编辑器里各粘贴一次。如果链接只在后者保留，先查目标应用接受的格式，再排查剪贴板权限。</p>
           </article>
           <article class="principle">
-            <h3>清楚的边界</h3>
-            <p>每个项目都会说明它能做什么、依赖什么以及不该如何使用。工具应当帮助用户，而不是制造误解。</p>
+            <h3><a href="/notes/browser-screenshot-csp">截图里多了一排按钮</a></h3>
+            <p>对比原文区域和克隆出来的节点。扩展注入的工具栏会跟着容器进入截图，在复制节点时就要把它排除。</p>
           </article>
           <article class="principle">
-            <h3>持续维护的记录</h3>
-            <p>开发笔记会保留取舍、限制与后续方向，让项目不只是一个链接，而是一份可追溯的实践记录。</p>
+            <h3><a href="/notes/verifiable-ai-daily">中英文日报日期错开</a></h3>
+            <p>先核对文件名、正文日期与归档链接，再检查两种语言是否成对发布。构建成功也可能留下半套更新。</p>
           </article>
         </div>
       </section>
@@ -130,7 +131,7 @@
         <div class="section-heading section-heading-row">
           <div>
             <p class="eyebrow"><span class="dot"></span>original field notes</p>
-            <h2 id="notes-title">从真实实现里，拆出可复用的做法。</h2>
+            <h2 id="notes-title">部署与解析案例</h2>
           </div>
           <a class="text-link" href="/notes">查看全部笔记 <span aria-hidden="true">→</span></a>
         </div>

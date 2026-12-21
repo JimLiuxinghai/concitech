@@ -13,7 +13,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5950061234063954" crossorigin="anonymous"></script>
     <script type="text/javascript">
       (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -37,6 +36,12 @@
       <section class="section-block" aria-labelledby="latest-title">
         <div class="section-heading"><p class="eyebrow"><span class="dot"></span>field notes</p><h2 id="latest-title">八篇可复查的实践记录</h2></div>
         <div class="article-grid">
+          <article class="article-card">
+            <p class="article-meta"><time datetime="2026-12-21">2026-12-21</time> 更新 · 在线工具</p>
+            <h3>静态站上线前，我实际检查什么</h3>
+            <p>拼错路径却拿到 200，普通的死链检查就会漏报。现场运行五项请求，或下载脚本核对自己的 Cloudflare Pages 站点。</p>
+            <a href="/notes/static-site-quality-checks#probe">查看实测和工具 <span aria-hidden="true">→</span></a>
+          </article>
           <article class="article-card">
             <p class="article-meta"><time datetime="2026-08-31">2026-08-31</time> · 部署复盘</p>
             <h3>跨仓库部署失败后，我如何改用 Deploy Key</h3>
@@ -78,12 +83,6 @@
             <h3>复制功能为什么要有三层降级</h3>
             <p>一次“复制”同时受到权限、安全上下文、浏览器能力和目标格式影响。Tweet Craft 用逐层回退换取可预期的结果。</p>
             <a href="/notes/clipboard-fallbacks">阅读全文 <span aria-hidden="true">→</span></a>
-          </article>
-          <article class="article-card">
-            <p class="article-meta"><time datetime="2026-08-19">2026-08-19</time> · Web 可靠性</p>
-            <h3>静态站上线前，我实际检查什么</h3>
-            <p>从 HTTP 跳转、canonical 和 sitemap 的一致性，到移动端横向溢出与结构化数据，给出一套能重复执行的检查方法。</p>
-            <a href="/notes/static-site-quality-checks">阅读全文 <span aria-hidden="true">→</span></a>
           </article>
         </div>
       </section>

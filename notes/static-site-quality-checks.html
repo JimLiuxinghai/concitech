@@ -22,7 +22,7 @@
       })(window, document, "clarity", "script", "y59kdxo6uz");
     </script>
     <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"Article","headline":"静态站上线前，我实际检查什么","description":"一套可重复执行的静态站抓取、语义、移动端与广告边界检查。","datePublished":"2026-08-19","dateModified":"2026-08-19","inLanguage":"zh-Hans","mainEntityOfPage":"https://concitech.org/notes/static-site-quality-checks","author":{"@type":"Person","name":"JimLiu","url":"https://concitech.org/about"},"publisher":{"@type":"Person","name":"JimLiu","url":"https://concitech.org/"}}
+      {"@context":"https://schema.org","@type":"Article","headline":"静态站上线前，我实际检查什么","description":"一套可重复执行的静态站抓取、语义、移动端与广告边界检查。","datePublished":"2026-08-19","dateModified":"2026-12-21","inLanguage":"zh-Hans","mainEntityOfPage":"https://concitech.org/notes/static-site-quality-checks","author":{"@type":"Person","name":"JimLiu","url":"https://concitech.org/about"},"publisher":{"@type":"Person","name":"JimLiu","url":"https://concitech.org/"}}
     </script>
   </head>
   <body>
@@ -36,9 +36,30 @@
         <p class="eyebrow"><span class="dot"></span>web reliability</p>
         <h1>静态站上线前，我实际检查什么</h1>
         <p class="page-intro">静态 HTML 很少在运行时崩溃，但这不代表它天然可靠。页面地址、首选网址、站点地图和内部导航只要各说各话，用户仍能打开页面，搜索引擎却会收到冲突信号。</p>
-        <p class="article-meta">JimLiu · <time datetime="2026-08-19">2026 年 8 月 19 日</time> · 约 6 分钟</p>
+        <p class="article-meta">JimLiu · <time datetime="2026-08-19">2026 年 8 月 19 日</time> · 更新于 <time datetime="2026-12-21">2026 年 12 月 21 日</time></p>
       </header>
       <article class="prose article-body">
+        <h2 id="probe">给站点发一个注定找不到的请求</h2>
+        <p>12 月 21 日检查 Concitech 时，首页、八篇文章和站点地图都能打开。多试了一个地址 <code>/notes/does-not-exist-1221</code>，结果竟然也是 200。响应的标题与首页相同，正文里还有首页的广告脚本。这样一来，哪怕把文章链接的最后一个字母写错，只检查状态码的工具也会把它算成好链接。</p>
+        <section class="probe" aria-labelledby="probe-title">
+          <h3 id="probe-title">现场检查 · 当前站点</h3>
+          <p>从你的浏览器请求首页、一个故意拼错的地址、robots.txt、sitemap.xml 和 ads.txt。只读响应文本，不执行其中的脚本。</p>
+          <button type="button" id="run-probe" class="button" disabled>运行 5 项检查</button>
+          <noscript>网页检查需要 JavaScript，也可以使用下方命令行版本。</noscript>
+          <p id="probe-summary" role="status"></p>
+          <ul id="probe-report"></ul>
+        </section>
+        <script type="module" src="/site-probe.mjs"></script>
+        <p>把下面两条命令分开执行，就能看到服务器怎样处理正常页面和错误链接。这里用 GET 读取正文，便于对照标题。只用 <code>curl -I</code> 看不到返回的究竟是哪篇文章。</p>
+        <pre><code>curl -si https://concitech.org/notes
+curl -si https://concitech.org/notes/does-not-exist-1221</code></pre>
+        <p>这次的线索是发布目录里没有 <code>404.html</code>。按照 <a href="https://developers.cloudflare.com/pages/configuration/serving-pages/">Cloudflare Pages 的路由说明</a>，找不到匹配文件和自定义错误页时，Pages 会把请求交给首页。单页应用可以接手解析路由，本站却没有客户端路由器，读者只会回到首页。</p>
+        <p>修复时把 <code>404.html</code> 放在与 <code>index.html</code> 相同的发布目录。错误页用从根目录开始的链接，避免从多层目录返回时又走错路径。验收需要同时满足两个条件：原有的 <code>/notes</code> 仍然返回 200，拼错的路径返回 404，且正文没有广告脚本。</p>
+        <h3>在自己的多页静态站上复用</h3>
+        <p><a href="/site-probe.mjs" download>下载检查脚本（单文件）</a>，检查源码后在下载目录用 Node.js 20 或更新版本执行。将示例域名换成你维护的域名。脚本从域名根路径开始请求，任一项异常时以非零状态退出。</p>
+        <pre><code>node site-probe.mjs https://concitech.org</code></pre>
+        <p>这五项针对本站的约定。没有广告的站点可以删掉最后一项，地图路径不同可以修改文件开头的列表。检查只看最终响应、类型和部分正文特征，不能确认每条抓取规则、发布商 ID 或 Google 实际抓取结果。浏览器扩展也可能拦截 ads.txt，可以在终端复核。</p>
+
         <h2>先请求线上地址</h2>
         <p>这次检查主站时，我发现本地文件叫 <code>projects.html</code>，线上首选地址却是 <code>/projects</code>。Concitech 托管平台会对带扩展名的地址返回 308。页面 canonical 和 sitemap 仍写旧地址时，抓取器每次先遇到跳转，随后页面又声明另一个版本是首选，信号就不一致。</p>
         <p>所以检查从真实 HTTP 响应开始：关键 URL 是否直接返回 200，是否发生预期外跳转，最终内容类型是否正确，安全头和缓存策略是否合理。只有确定线上实际地址，才有资格填写 canonical。</p>
@@ -53,11 +74,10 @@
 
         <h2>内容检查不能只计算字数</h2>
         <p>最小正文长度可以拦截空模板，却不能证明内容有用。更有效的问题是：页面是否解决一个清楚的问题？关键判断是否给出依据？限制是否被主动说明？读者能否继续核验？如果一页只是把其他网站的标题和链接排成卡片，即使字数很多，仍然可能只是目录。</p>
-        <p>所以这次主站仍保留项目入口，同时补上能在主域独立阅读的实践文章。内容取自仓库里已经做过的日期验证、剪贴板降级和发布检查，没有为了审核批量生成泛化教程。</p>
 
         <h2>广告代码只应该出现在有内容价值的页面</h2>
         <p>站点验证通常需要首页能够加载 AdSense 脚本，但这不等于每个页面都适合展示自动广告。联系、隐私、编辑原则和纯目录页的主要任务是建立信任或提供导航；如果在这些页面加载自动广告，广告可能比正文更显眼。</p>
-        <p>因此主站把广告 loader 限制在首页、笔记索引和原创文章页。技术上还应在 AdSense 后台设置不适合自动广告的页面排除，并为受监管地区配置 Google 认可的同意管理方案。代码边界与后台配置需要同时成立。</p>
+        <p>本站保留首页和原创文章页的广告脚本。笔记目录只负责选文，错误页只负责帮人找回路径，这两种页面都不加载广告。检查时，除了正常页面，还要抽查一个不存在的地址，确认它没有继承首页模板。</p>
 
         <h2>最后用真实浏览器检查人能否顺利阅读</h2>
         <p>HTML 校验通过后，桌面和移动视口都要实际打开。检查导航是否换行但仍可点击，正文是否出现横向滚动，焦点样式是否可见，图片是否带尺寸和替代文字，控制台是否报错。移动端尤其要看长标题、代码片段和外部链接会不会撑破容器。</p>
