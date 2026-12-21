@@ -5,19 +5,86 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, follow" />
     <title>404 · 页面未找到 — Concitech</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" href="/icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <header class="site-header"><a class="brand" href="/">concitech<span>.</span></a></header>
-    <main class="content-shell">
-      <p class="eyebrow"><span class="dot"></span>404 / Not found</p>
-      <h1>这个地址没有页面</h1>
-      <p class="page-intro">请核对链接中的拼写。要找一篇旧文章，可以从开发笔记按标题查找。</p>
-      <div class="action-row">
-        <a class="button button-primary" href="/notes">浏览开发笔记</a>
-        <a class="button" href="/">返回首页</a>
-        <a class="button" href="/contact">报告失效链接</a>
+    <a class="skip-link" href="#main">跳至正文</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Concitech 首页"><svg class="brand-mark" viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14171A"/><path d="M21.2 10.6a7.5 7.5 0 1 0 0 10.8" stroke="#FAF9F6" stroke-width="2.8" stroke-linecap="round"/><circle cx="22.4" cy="16" r="2.6" fill="#3B82F6"/></svg><span class="brand-wordmark">Concitech<em>.</em></span></a>
+        <nav class="site-nav" aria-label="主导航">
+          <a href="/">周报</a>
+          <a href="/notes">笔记</a>
+          <a href="/projects">项目</a>
+          <a href="/about">关于</a>
+          <a href="/contact">联系</a>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="search-trigger" data-open-search aria-label="跨站搜索 (快捷键 /)"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="search-label">搜索</span><kbd class="kbd">/</kbd></button>
+          <a class="icon-btn" href="/feed.xml" aria-label="订阅 RSS" title="RSS 订阅"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 14.5a1 1 0 1 0 2 0 1 1 0 0 0-2 0z" fill="currentColor"/><path d="M5 10.5a4.5 4.5 0 0 1 4.5 4.5M5 6.5a8.5 8.5 0 0 1 8.5 8.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+          <button type="button" class="icon-btn menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="打开菜单"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 6h13M3.5 10h13M3.5 14h13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+      <nav id="mobile-nav" class="mobile-nav" data-open="false" aria-label="移动端导航">
+        <a href="/"><span>周报</span><span aria-hidden="true">→</span></a>
+        <a href="/notes"><span>笔记</span><span aria-hidden="true">→</span></a>
+        <a href="/projects"><span>项目</span><span aria-hidden="true">→</span></a>
+        <a href="/about"><span>关于</span><span aria-hidden="true">→</span></a>
+        <a href="/contact"><span>联系</span><span aria-hidden="true">→</span></a>
+        <div class="mobile-nav-divider"></div>
+        <a href="/#library"><span>跨站检索</span><span aria-hidden="true">→</span></a>
+        <a href="/feed.xml"><span>RSS 订阅</span><span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main id="main" class="content-shell">
+      <div class="error-card">
+        <p class="error-code">404</p>
+        <h1>这个地址没有页面</h1>
+        <p>请核对链接拼写。如果要查找旧文章或 AI 日报期号，可以使用跨站检索或前往开发笔记列表。</p>
+        <div class="action-row">
+          <a class="button button-primary" href="/#library">跨站检索 487 篇内容</a>
+          <a class="button" href="/notes">浏览开发笔记</a>
+          <a class="button" href="/">返回首页</a>
+          <a class="button button-ghost" href="/contact">报告失效链接</a>
+        </div>
       </div>
     </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="/" aria-label="Concitech 首页"><svg class="brand-mark" viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14171A"/><path d="M21.2 10.6a7.5 7.5 0 1 0 0 10.8" stroke="#FAF9F6" stroke-width="2.8" stroke-linecap="round"/><circle cx="22.4" cy="16" r="2.6" fill="#3B82F6"/></svg><span class="brand-wordmark">Concitech<em>.</em></span></a>
+          <p>由独立开发者 JimLiu 维护的技术内容平台，整合 AI 日报、个人技术博客与可复查的原创工程笔记。</p>
+        </div>
+        <div class="footer-col">
+          <h3>内容导航</h3>
+          <ul>
+            <li><a href="/">技术周报</a></li>
+            <li><a href="/#library">跨站检索</a></li>
+            <li><a href="/notes">开发笔记</a></li>
+            <li><a href="/projects">独立项目</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>站点信息</h3>
+          <ul>
+            <li><a href="/about">关于本站</a></li>
+            <li><a href="/contact">联系与反馈</a></li>
+            <li><a href="/privacy">隐私政策</a></li>
+            <li><a href="/editorial-policy">编辑与内容原则</a></li>
+            <li><a href="/feed.xml">RSS 订阅</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Concitech · Independent work by JimLiu.</p>
+        <p>生态站点：<a href="https://ai.concitech.org/" target="_blank" rel="noopener noreferrer">ai.concitech.org</a> · <a href="https://blog.concitech.org/" target="_blank" rel="noopener noreferrer">blog.concitech.org</a></p>
+      </div>
+    </footer>
+    <script type="module" src="/site.js"></script>
   </body>
 </html>

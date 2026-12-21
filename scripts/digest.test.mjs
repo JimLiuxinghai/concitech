@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { collect, compare, escape, markup, rss } from './digest.mjs';
+import { cleanSummary, collect, compare, escape, markup, rss } from './digest.mjs';
 const read = file => readFileSync(file,'utf8');
 const items = JSON.parse(read('library.json'));
 const notes = items.filter(x=>x.kind==='note');
@@ -10,9 +10,17 @@ const blog = {version:1,posts:items.filter(x=>x.kind==='blog')};
 
 test('homepage and feed match the full validated snapshot',()=>{
   assert.deepEqual(collect(ai,blog,notes,items),items);
-  assert.ok(read('index.html').includes(markup(items)));
+  const html = read('index.html');
+  assert.ok(html.includes(markup(items)));
+  assert.ok(html.includes('近期关键词趋势对比'));
+  assert.ok(html.includes('href="/notes/edition-window"'));
   assert.equal(read('feed.xml'),rss(items));
   assert.equal(escape('<&>'), '&lt;&amp;&gt;');
+});
+test('cleanSummary strips markdown artifacts and line-number noise',()=>{
+  assert.equal(cleanSummary('正文 **重点** ![一张对照图：左边是…'), '正文 重点');
+  assert.equal(cleanSummary('什么是跨域： 1 2 3 4 5 6 7 8 9 URL 说明'), '什么是跨域： URL 说明');
+  assert.equal(cleanSummary('[查看文档](https://example.org)'), '查看文档');
 });
 test('reject duplicate, unexpected destinations and incomplete updates',()=>{
   for (const url of [blog.posts[0].url, 'https://example.org/2026/01/01/test/', 'javascript:void(0)']) {

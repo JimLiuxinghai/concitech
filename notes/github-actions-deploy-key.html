@@ -8,31 +8,79 @@
     <meta name="author" content="JimLiu" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://concitech.org/notes/github-actions-deploy-key" />
-    <link rel="icon" href="/icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Concitech" />
+    <meta property="og:title" content="跨仓库部署失败后，我如何改用 Deploy Key — Concitech" />
+    <meta property="og:description" content="一次真实的 GitHub Actions 跨仓库部署故障复盘：如何从无效令牌定位到权限边界，并用单仓库 Deploy Key 恢复发布。" />
+    <meta property="og:url" content="https://concitech.org/notes/github-actions-deploy-key" />
+    <meta property="og:image" content="https://concitech.org/icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="跨仓库部署失败后，我如何改用 Deploy Key — Concitech" />
+    <meta name="twitter:description" content="一次真实的 GitHub Actions 跨仓库部署故障复盘：如何从无效令牌定位到权限边界，并用单仓库 Deploy Key 恢复发布。" />
+    <link rel="alternate" type="application/rss+xml" title="Concitech 技术更新" href="/feed.xml" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" href="/icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5950061234063954" crossorigin="anonymous"></script>
-    <script type="text/javascript">
-      (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "y59kdxo6uz");
-    </script>
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"Article","headline":"跨仓库部署失败后，我如何改用 Deploy Key","description":"一次真实的 GitHub Actions 跨仓库部署故障与最小权限修复复盘。","datePublished":"2026-08-31","dateModified":"2026-08-31","inLanguage":"zh-Hans","mainEntityOfPage":"https://concitech.org/notes/github-actions-deploy-key","author":{"@type":"Person","name":"JimLiu","url":"https://concitech.org/about"},"publisher":{"@type":"Person","name":"JimLiu","url":"https://concitech.org/"}}
     </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5950061234063954" crossorigin="anonymous"></script>
+    <script type="text/javascript">
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "y59kdxo6uz");
+    </script>
   </head>
   <body>
-    <header class="site-header"><a class="brand" href="/" aria-label="Concitech 首页">concitech<span>.</span></a><nav class="site-nav" aria-label="主导航"><a href="/">首页</a><a aria-current="page" href="/notes">笔记</a><a href="/projects">项目</a><a href="/about">关于</a><a href="/contact">联系</a></nav></header>
-    <main class="content-shell">
+    <a class="skip-link" href="#main">跳至正文</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Concitech 首页"><svg class="brand-mark" viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14171A"/><path d="M21.2 10.6a7.5 7.5 0 1 0 0 10.8" stroke="#FAF9F6" stroke-width="2.8" stroke-linecap="round"/><circle cx="22.4" cy="16" r="2.6" fill="#3B82F6"/></svg><span class="brand-wordmark">Concitech<em>.</em></span></a>
+        <nav class="site-nav" aria-label="主导航">
+          <a href="/">周报</a>
+          <a aria-current="page" href="/notes">笔记</a>
+          <a href="/projects">项目</a>
+          <a href="/about">关于</a>
+          <a href="/contact">联系</a>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="search-trigger" data-open-search aria-label="跨站搜索 (快捷键 /)"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="search-label">搜索</span><kbd class="kbd">/</kbd></button>
+          <a class="icon-btn" href="/feed.xml" aria-label="订阅 RSS" title="RSS 订阅"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 14.5a1 1 0 1 0 2 0 1 1 0 0 0-2 0z" fill="currentColor"/><path d="M5 10.5a4.5 4.5 0 0 1 4.5 4.5M5 6.5a8.5 8.5 0 0 1 8.5 8.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+          <button type="button" class="icon-btn menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="打开菜单"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 6h13M3.5 10h13M3.5 14h13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+      <nav id="mobile-nav" class="mobile-nav" data-open="false" aria-label="移动端导航">
+        <a href="/"><span>周报</span><span aria-hidden="true">→</span></a>
+        <a aria-current="page" href="/notes"><span>笔记</span><span aria-hidden="true">→</span></a>
+        <a href="/projects"><span>项目</span><span aria-hidden="true">→</span></a>
+        <a href="/about"><span>关于</span><span aria-hidden="true">→</span></a>
+        <a href="/contact"><span>联系</span><span aria-hidden="true">→</span></a>
+        <div class="mobile-nav-divider"></div>
+        <a href="/#library"><span>跨站检索</span><span aria-hidden="true">→</span></a>
+        <a href="/feed.xml"><span>RSS 订阅</span><span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main id="main" class="content-shell">
       <a class="breadcrumb" href="/notes">← 返回开发笔记</a>
-      <header class="article-header">
-        <p class="eyebrow"><span class="dot"></span>deployment postmortem</p>
+      <div class="article-layout">
+        <div class="article-main">
+          <header class="article-header">
+            <p class="eyebrow"><span class="dot"></span>deployment postmortem</p>
         <h1>跨仓库部署失败后，我如何改用 Deploy Key</h1>
         <p class="page-intro">博客源码在一个仓库，生成后的站点在另一个仓库。构建一直成功，发布却突然报“Invalid username or token”。真正的问题不是 Hexo，而是跨仓库写权限已经失效。</p>
-        <p class="article-meta">JimLiu · <time datetime="2026-08-31">2026 年 8 月 31 日</time> · 约 7 分钟</p>
-      </header>
-      <article class="prose article-body">
-        <h2>先把失败范围缩到最后一步</h2>
+        <p class="article-meta-bar"><span class="article-author">JimLiu</span><span>·</span> <time datetime="2026-08-31">2026 年 8 月 31 日</time> · 约 7 分钟</p>
+          </header>
+          <details class="toc-mobile">
+            <summary>文章目录</summary>
+            <ul data-toc-mobile></ul>
+          </details>
+          <article class="prose article-body">
+            <h2>先把失败范围缩到最后一步</h2>
         <p>这次 GitHub Actions 运行中，Checkout、Node 环境、依赖安装和静态构建全部通过，只有 <code>peaceiris/actions-gh-pages</code> 的推送失败。日志明确显示它正在向 <code>JimLiuxinghai.github.io</code> 的 <code>master</code> 分支执行 <code>git push</code>，随后远端返回用户名或令牌无效。这个证据很重要：如果构建产物已经生成，就不应该继续修改主题、Node 版本或 Hexo 配置。</p>
         <p>原工作流把个人访问令牌保存为 <code>PAGES_TOKEN</code>。这类令牌可能过期、被撤销，也可能因为权限模型变化失去目标仓库写权限。重新生成一个覆盖多个仓库的个人令牌当然能恢复，但它同时扩大了泄露后的影响范围。</p>
 
@@ -53,9 +101,68 @@
         <p>这次故障最后只改了一行工作流配置，但可靠修复依赖完整的判断顺序：先读失败步骤，再收窄权限，再验证线上结果。它比“重新塞一个更大的 Token”多花几分钟，却把后续风险控制在了一个仓库里。</p>
 
         <footer class="article-footer"><p>实现依据来自本站博客的实际 GitHub Actions 工作流与 2026-08-11 部署故障记录。</p><p><a href="/notes/legacy-hexo-static-generation">下一篇：旧版 Hexo 为什么生成了 0 字节文件 →</a></p></footer>
-      </article>
+          </article>
+          <section class="related-section" aria-label="相关阅读">
+            <h2>相关阅读</h2>
+            <div class="related-grid">
+              <a class="related-card" href="/notes/legacy-hexo-static-generation">
+                <span>旧系统维护</span>
+                <strong>旧版 Hexo 显示成功，文件为什么全是空的</strong>
+              </a>
+              <a class="related-card" href="/notes/static-site-quality-checks">
+                <span>在线工具</span>
+                <strong>静态站上线前，我实际检查什么</strong>
+              </a>
+            </div>
+          </section>
+        </div>
+        <aside class="article-aside" aria-label="文章导航">
+          <div class="toc-box">
+            <p class="toc-box__title">本文目录</p>
+            <ul class="article-toc" data-toc></ul>
+          </div>
+          <div class="aside-wechat">
+            <div class="wechat-qr" aria-hidden="true">
+              <img src="/wechat-smart-concise.webp" width="2368" height="624" decoding="async" alt="" />
+            </div>
+            <p><strong>智简 Smart&amp;Concise</strong>微信搜一搜获取更新</p>
+            <button type="button" class="button button-sm" data-copy-wechat="智简 Smart&Concise">复制公众号名</button>
+          </div>
+        </aside>
+      </div>
     </main>
-    <footer class="site-footer"><p>© 2026 Concitech · Independent work by JimLiu.</p><nav aria-label="页脚导航"><a href="/notes">Notes</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/editorial-policy">Editorial policy</a></nav></footer>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="/" aria-label="Concitech 首页"><svg class="brand-mark" viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14171A"/><path d="M21.2 10.6a7.5 7.5 0 1 0 0 10.8" stroke="#FAF9F6" stroke-width="2.8" stroke-linecap="round"/><circle cx="22.4" cy="16" r="2.6" fill="#3B82F6"/></svg><span class="brand-wordmark">Concitech<em>.</em></span></a>
+          <p>由独立开发者 JimLiu 维护的技术内容平台，整合 AI 日报、个人技术博客与可复查的原创工程笔记。</p>
+        </div>
+        <div class="footer-col">
+          <h3>内容导航</h3>
+          <ul>
+            <li><a href="/">技术周报</a></li>
+            <li><a href="/#library">跨站检索</a></li>
+            <li><a href="/notes">开发笔记</a></li>
+            <li><a href="/projects">独立项目</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>站点信息</h3>
+          <ul>
+            <li><a href="/about">关于本站</a></li>
+            <li><a href="/contact">联系与反馈</a></li>
+            <li><a href="/privacy">隐私政策</a></li>
+            <li><a href="/editorial-policy">编辑与内容原则</a></li>
+            <li><a href="/feed.xml">RSS 订阅</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Concitech · Independent work by JimLiu.</p>
+        <p>生态站点：<a href="https://ai.concitech.org/" target="_blank" rel="noopener noreferrer">ai.concitech.org</a> · <a href="https://blog.concitech.org/" target="_blank" rel="noopener noreferrer">blog.concitech.org</a></p>
+      </div>
+    </footer>
+    <script type="module" src="/site.js"></script>
     <script type="module" src="/webmcp.js"></script>
   </body>
 </html>

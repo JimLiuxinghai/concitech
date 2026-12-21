@@ -8,42 +8,86 @@
     <meta name="author" content="JimLiu" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://concitech.org/notes/edition-window" />
-    <link rel="icon" href="/icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Concitech" />
+    <meta property="og:title" content="日报缺了几天，怎样比较两周的选题？ — Concitech" />
+    <meta property="og:description" content="用十四期 Concitech AI 日报复现缺期导致的统计偏差，展示去重、按期分组、标题匹配与异常回退的完整做法。" />
+    <meta property="og:url" content="https://concitech.org/notes/edition-window" />
+    <meta property="og:image" content="https://concitech.org/icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="日报缺了几天，怎样比较两周的选题？ — Concitech" />
+    <meta name="twitter:description" content="用十四期 Concitech AI 日报复现缺期导致的统计偏差，展示去重、按期分组、标题匹配与异常回退的完整做法。" />
+    <link rel="alternate" type="application/rss+xml" title="Concitech 技术更新" href="/feed.xml" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" href="/icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5950061234063954" crossorigin="anonymous"></script>
-    <script type="text/javascript">
-      (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "y59kdxo6uz");
-    </script>
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"Article","headline":"日报缺了几天，怎样比较两周的选题？","description":"用十四期 Concitech AI 日报复现缺期导致的统计偏差，展示去重、按期分组、标题匹配与异常回退的完整做法。","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"zh-Hans","mainEntityOfPage":"https://concitech.org/notes/edition-window","author":{"@type":"Person","name":"JimLiu","url":"https://concitech.org/about"},"publisher":{"@type":"Person","name":"JimLiu","url":"https://concitech.org/"}}
     </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5950061234063954" crossorigin="anonymous"></script>
+    <script type="text/javascript">
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "y59kdxo6uz");
+    </script>
   </head>
   <body>
-    <header class="site-header"><a class="brand" href="/" aria-label="Concitech 首页">concitech<span>.</span></a><nav class="site-nav" aria-label="主导航"><a href="/">首页</a><a aria-current="page" href="/notes">笔记</a><a href="/projects">项目</a><a href="/about">关于</a><a href="/contact">联系</a></nav></header>
-    <main class="content-shell">
+    <a class="skip-link" href="#main">跳至正文</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Concitech 首页"><svg class="brand-mark" viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14171A"/><path d="M21.2 10.6a7.5 7.5 0 1 0 0 10.8" stroke="#FAF9F6" stroke-width="2.8" stroke-linecap="round"/><circle cx="22.4" cy="16" r="2.6" fill="#3B82F6"/></svg><span class="brand-wordmark">Concitech<em>.</em></span></a>
+        <nav class="site-nav" aria-label="主导航">
+          <a href="/">周报</a>
+          <a aria-current="page" href="/notes">笔记</a>
+          <a href="/projects">项目</a>
+          <a href="/about">关于</a>
+          <a href="/contact">联系</a>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="search-trigger" data-open-search aria-label="跨站搜索 (快捷键 /)"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="search-label">搜索</span><kbd class="kbd">/</kbd></button>
+          <a class="icon-btn" href="/feed.xml" aria-label="订阅 RSS" title="RSS 订阅"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 14.5a1 1 0 1 0 2 0 1 1 0 0 0-2 0z" fill="currentColor"/><path d="M5 10.5a4.5 4.5 0 0 1 4.5 4.5M5 6.5a8.5 8.5 0 0 1 8.5 8.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+          <button type="button" class="icon-btn menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="打开菜单"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 6h13M3.5 10h13M3.5 14h13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+      <nav id="mobile-nav" class="mobile-nav" data-open="false" aria-label="移动端导航">
+        <a href="/"><span>周报</span><span aria-hidden="true">→</span></a>
+        <a aria-current="page" href="/notes"><span>笔记</span><span aria-hidden="true">→</span></a>
+        <a href="/projects"><span>项目</span><span aria-hidden="true">→</span></a>
+        <a href="/about"><span>关于</span><span aria-hidden="true">→</span></a>
+        <a href="/contact"><span>联系</span><span aria-hidden="true">→</span></a>
+        <div class="mobile-nav-divider"></div>
+        <a href="/#library"><span>跨站检索</span><span aria-hidden="true">→</span></a>
+        <a href="/feed.xml"><span>RSS 订阅</span><span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main id="main" class="content-shell">
       <a class="breadcrumb" href="/notes">← 返回开发笔记</a>
-      <header class="article-header">
-        <p class="eyebrow"><span class="dot"></span>Data notebook / 01</p>
+      <div class="article-layout">
+        <div class="article-main">
+          <header class="article-header">
+            <p class="eyebrow"><span class="dot"></span>Data notebook / 01</p>
         <h1>日报缺了几天，怎样比较两周的选题？</h1>
         <p class="page-intro">如果上周只有三期，这周出了七期，提到“模型”的标题从一篇增至三篇，能说编辑突然更关心模型了吗？把同一份归档换一种切法，方向会反过来。</p>
-        <p class="article-meta">JimLiu · <time datetime="2026-12-21">2026 年 12 月 21 日</time></p>
-      </header>
-      <article class="prose article-body">
-        <h2>先把那三篇找出来</h2>
+        <p class="article-meta-bar"><span class="article-author">JimLiu</span><span>·</span> <time datetime="2026-12-21">2026 年 12 月 21 日</time></p>
+          </header>
+          <details class="toc-mobile">
+            <summary>文章目录</summary>
+            <ul data-toc-mobile></ul>
+          </details>
+          <article class="prose article-body">
+            <h2>先把那三篇找出来</h2>
         <p>以美西时间 12 月 20 日为截止日，打开<a href="https://ai.concitech.org/archive/">日报归档</a>。12 月 14 日至 20 日每天都有一期。标题里出现“模型”的是 <a href="https://ai.concitech.org/daily/2026-12-14/">14 日的 DeepSeek</a>、<a href="https://ai.concitech.org/daily/2026-12-16/">16 日的 Gemini Titanium</a>、<a href="https://ai.concitech.org/daily/2026-12-18/">18 日的 Gemini 默认模型</a>。三期里有两期讲 Gemini，标题各算一次。</p>
         <p>往前推七天，12 月 7 日至 13 日，公开索引里只有 10、12、13 日三期。只有 <a href="https://ai.concitech.org/daily/2026-12-10/">10 日的标题</a>含“模型”。我们不知道其他日期是否有未公开的稿件，能确定的只是这份索引没有对应记录。</p>
-        <pre><code>按自然周       命中 / 已发       占比
-12.07—12.13        1 / 3        33.3%
-12.14—12.20        3 / 7        42.9%</code></pre>
+        <div class="table-wrap"><table><thead><tr><th>按自然周</th><th class="num">命中 / 已发</th><th class="num">占比</th></tr></thead><tbody><tr><td>12.07—12.13</td><td class="num">1 / 3</td><td class="num">33.3%</td></tr><tr><td>12.14—12.20</td><td class="num">3 / 7</td><td class="num">42.9%</td></tr></tbody></table></div>
         <p>按周看，命中数翻了三倍，占比却只多了约 9.5 个百分点。这里的差值用未舍入的分数计算。回答“这周读者能看到多少篇相关标题”，用第一列就够了。要比较两组相同数量的稿子，得继续往回找。</p>
         <h2>往前补足七期，方向变了</h2>
         <p>从 12 月 13 日倒着取七期，另外四期是 12 月 3 日、2 日、1 日和 11 月 30 日。其中 <a href="https://ai.concitech.org/daily/2026-12-03/">3 日</a>、<a href="https://ai.concitech.org/daily/2026-12-02/">2 日</a>和<a href="https://ai.concitech.org/daily/2026-12-01/">1 日</a>都命中了“模型”。原先的 1 次变成 4 次。</p>
-        <pre><code>按连续期号     命中 / 已发       占比
-11.30—12.13        4 / 7        57.1%
-12.14—12.20        3 / 7        42.9%</code></pre>
+        <div class="table-wrap"><table><thead><tr><th>按连续期号</th><th class="num">命中 / 已发</th><th class="num">占比</th></tr></thead><tbody><tr><td>11.30—12.13</td><td class="num">4 / 7</td><td class="num">57.1%</td></tr><tr><td>12.14—12.20</td><td class="num">3 / 7</td><td class="num">42.9%</td></tr></tbody></table></div>
         <p>现在这组比上一组少一期。两个结果都能复算，区别是前一个问题固定日历长度，后一个固定样本量。因此首页在两组数字旁边同时标出起止日期。连续七期可能跨十四天，不能把它写成“上周”。</p>
         <h2>把标题和日期从正确的位置取出</h2>
         <p><a href="https://ai.concitech.org/webmcp-content.json">日报公开索引</a>混有中英文版和单独发表的长文。先按语言与类型筛选，再用日报的美西期号降序排列。若直接按北京时间发布时间分组，周日的一期容易落到下周一。如果把英文镜像也算进去，一天就有两次投票权。</p>
@@ -59,9 +103,68 @@ console.log(count(editions.slice(0, 7)),
         <h2>用这张表选读，不用它预测行业</h2>
         <p>标题通常只写当天的头条。某一期正文里讨论了模型，标题只写产品名，依然不会命中。另一个偏差来自词表：Claude 和 Anthropic 可能出现在同一篇里，把两行相加会重复计数。对某个词感兴趣，展开它，先对照两组标题，再回到原文看来源和条件。</p>
         <footer class="article-footer"><p>以上是 12 月 21 日保存的计算示例。首页随归档滚动，下一期上线后，窗口会向前移动一格。</p><p><a href="/#weekly">查看当前七期对比 →</a></p></footer>
-      </article>
+          </article>
+          <section class="related-section" aria-label="相关阅读">
+            <h2>相关阅读</h2>
+            <div class="related-grid">
+              <a class="related-card" href="/notes/verifiable-ai-daily">
+                <span>内容系统</span>
+                <strong>我如何让 AI 日报保持可核验</strong>
+              </a>
+              <a class="related-card" href="/notes/static-site-quality-checks">
+                <span>在线工具</span>
+                <strong>静态站上线前，我实际检查什么</strong>
+              </a>
+            </div>
+          </section>
+        </div>
+        <aside class="article-aside" aria-label="文章导航">
+          <div class="toc-box">
+            <p class="toc-box__title">本文目录</p>
+            <ul class="article-toc" data-toc></ul>
+          </div>
+          <div class="aside-wechat">
+            <div class="wechat-qr" aria-hidden="true">
+              <img src="/wechat-smart-concise.webp" width="2368" height="624" decoding="async" alt="" />
+            </div>
+            <p><strong>智简 Smart&amp;Concise</strong>微信搜一搜获取更新</p>
+            <button type="button" class="button button-sm" data-copy-wechat="智简 Smart&Concise">复制公众号名</button>
+          </div>
+        </aside>
+      </div>
     </main>
-    <footer class="site-footer"><p>© 2026 Concitech · JimLiu</p><nav><a href="/about">关于</a><a href="/contact">联系</a><a href="/privacy">隐私</a></nav></footer>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="/" aria-label="Concitech 首页"><svg class="brand-mark" viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14171A"/><path d="M21.2 10.6a7.5 7.5 0 1 0 0 10.8" stroke="#FAF9F6" stroke-width="2.8" stroke-linecap="round"/><circle cx="22.4" cy="16" r="2.6" fill="#3B82F6"/></svg><span class="brand-wordmark">Concitech<em>.</em></span></a>
+          <p>由独立开发者 JimLiu 维护的技术内容平台，整合 AI 日报、个人技术博客与可复查的原创工程笔记。</p>
+        </div>
+        <div class="footer-col">
+          <h3>内容导航</h3>
+          <ul>
+            <li><a href="/">技术周报</a></li>
+            <li><a href="/#library">跨站检索</a></li>
+            <li><a href="/notes">开发笔记</a></li>
+            <li><a href="/projects">独立项目</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>站点信息</h3>
+          <ul>
+            <li><a href="/about">关于本站</a></li>
+            <li><a href="/contact">联系与反馈</a></li>
+            <li><a href="/privacy">隐私政策</a></li>
+            <li><a href="/editorial-policy">编辑与内容原则</a></li>
+            <li><a href="/feed.xml">RSS 订阅</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Concitech · Independent work by JimLiu.</p>
+        <p>生态站点：<a href="https://ai.concitech.org/" target="_blank" rel="noopener noreferrer">ai.concitech.org</a> · <a href="https://blog.concitech.org/" target="_blank" rel="noopener noreferrer">blog.concitech.org</a></p>
+      </div>
+    </footer>
+    <script type="module" src="/site.js"></script>
     <script type="module" src="/webmcp.js"></script>
   </body>
 </html>

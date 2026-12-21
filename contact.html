@@ -8,10 +8,21 @@
     <meta name="author" content="JimLiu" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://concitech.org/contact" />
-    <link rel="icon" href="/icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Concitech" />
+    <meta property="og:title" content="联系 Concitech — 问题、反馈与内容修正" />
+    <meta property="og:description" content="通过 GitHub 或 X 联系 Concitech：提交项目问题、功能建议、版权与隐私请求或内容修正。" />
+    <meta property="og:url" content="https://concitech.org/contact" />
+    <meta property="og:image" content="https://concitech.org/icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="联系 Concitech — 问题、反馈与内容修正" />
+    <meta name="twitter:description" content="通过 GitHub 或 X 联系 Concitech：提交项目问题、功能建议、版权与隐私请求或内容修正。" />
+    <link rel="alternate" type="application/rss+xml" title="Concitech 技术更新" href="/feed.xml" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" href="/icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css" />
     <script type="text/javascript">
       (function(c,l,a,r,i,t,y){
@@ -22,27 +33,114 @@
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main">跳至正文</a>
     <header class="site-header">
-      <a class="brand" href="/" aria-label="Concitech 首页">concitech<span>.</span></a>
-      <nav class="site-nav" aria-label="主导航"><a href="/">首页</a><a href="/notes">笔记</a><a href="/projects">项目</a><a href="/about">关于</a><a aria-current="page" href="/contact">联系</a></nav>
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Concitech 首页"><svg class="brand-mark" viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14171A"/><path d="M21.2 10.6a7.5 7.5 0 1 0 0 10.8" stroke="#FAF9F6" stroke-width="2.8" stroke-linecap="round"/><circle cx="22.4" cy="16" r="2.6" fill="#3B82F6"/></svg><span class="brand-wordmark">Concitech<em>.</em></span></a>
+        <nav class="site-nav" aria-label="主导航">
+          <a href="/">周报</a>
+          <a href="/notes">笔记</a>
+          <a href="/projects">项目</a>
+          <a href="/about">关于</a>
+          <a aria-current="page" href="/contact">联系</a>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="search-trigger" data-open-search aria-label="跨站搜索 (快捷键 /)"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="search-label">搜索</span><kbd class="kbd">/</kbd></button>
+          <a class="icon-btn" href="/feed.xml" aria-label="订阅 RSS" title="RSS 订阅"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 14.5a1 1 0 1 0 2 0 1 1 0 0 0-2 0z" fill="currentColor"/><path d="M5 10.5a4.5 4.5 0 0 1 4.5 4.5M5 6.5a8.5 8.5 0 0 1 8.5 8.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+          <button type="button" class="icon-btn menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="打开菜单"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 6h13M3.5 10h13M3.5 14h13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+      <nav id="mobile-nav" class="mobile-nav" data-open="false" aria-label="移动端导航">
+        <a href="/"><span>周报</span><span aria-hidden="true">→</span></a>
+        <a href="/notes"><span>笔记</span><span aria-hidden="true">→</span></a>
+        <a href="/projects"><span>项目</span><span aria-hidden="true">→</span></a>
+        <a href="/about"><span>关于</span><span aria-hidden="true">→</span></a>
+        <a aria-current="page" href="/contact"><span>联系</span><span aria-hidden="true">→</span></a>
+        <div class="mobile-nav-divider"></div>
+        <a href="/#library"><span>跨站检索</span><span aria-hidden="true">→</span></a>
+        <a href="/feed.xml"><span>RSS 订阅</span><span aria-hidden="true">↗</span></a>
+      </nav>
     </header>
-    <main class="content-shell">
-      <a class="breadcrumb" href="/">← 返回首页</a>
-      <p class="eyebrow"><span class="dot"></span>contact</p>
-      <h1>发现问题，欢迎直接说。</h1>
-      <p class="page-intro">项目问题、功能建议、版权或隐私请求，以及需要修正的内容，都可以通过下面的公开渠道发送。</p>
-      <article class="prose">
-        <h2>项目与技术问题</h2>
-        <p>Tweet Craft 的功能问题、兼容性反馈和可复现的错误，优先提交到对应的 GitHub Issues。请尽可能说明浏览器版本、操作步骤和预期结果；这会比只说“不能用”更容易得到处理。</p>
-        <p><a class="button button-primary" href="https://github.com/JimLiuxinghai/tweet-craft/issues" target="_blank" rel="noopener noreferrer">提交 Tweet Craft Issue ↗</a></p>
-        <h2>一般联系、内容修正与权利请求</h2>
-        <p>如需反馈本站内容、请求修正事实性错误，或提出版权、隐私相关问题，可通过 JimLiu 的 X 账号联系。请在消息中附上相关页面地址以及足以定位问题的说明。</p>
-        <p><a class="button" href="https://x.com/liu7193" target="_blank" rel="noopener noreferrer">在 X 上联系 JimLiu ↗</a></p>
-        <p class="callout">本站不会要求你通过公开渠道发送密码、验证码、身份证明或支付信息。请不要在 Issue 或公开帖中发布敏感数据。</p>
-      </article>
+    <main id="main" class="content-shell">
+      <div class="single-col">
+        <a class="breadcrumb" href="/">← 返回周报首页</a>
+        <div class="page-hero">
+          <p class="eyebrow"><span class="dot"></span>contact</p>
+          <h1>发现问题，欢迎直接说。</h1>
+          <p class="page-intro">项目问题、功能建议、版权或隐私请求，以及需要修正的内容，都可以通过下面的公开渠道发送。</p>
+        </div>
+        <div class="contact-grid">
+          <section class="contact-card">
+            <p class="eyebrow">GitHub Issues</p>
+            <h2>项目与技术问题</h2>
+            <p>Tweet Craft 的功能问题、兼容性反馈和可复现的错误，优先提交到对应的 GitHub Issues。请尽可能说明浏览器版本、操作步骤和预期结果；这会比只说“不能用”更容易得到处理。</p>
+            <a class="button button-primary" href="https://github.com/JimLiuxinghai/tweet-craft/issues" target="_blank" rel="noopener noreferrer">提交 Tweet Craft Issue ↗</a>
+          </section>
+          <section class="contact-card">
+            <p class="eyebrow">X / Twitter</p>
+            <h2>一般联系、内容修正与权利请求</h2>
+            <p>如需反馈本站内容、请求修正事实性错误，或提出版权、隐私相关问题，可通过 JimLiu 的 X 账号联系。请在消息中附上相关页面地址以及足以定位问题的说明。</p>
+            <a class="button" href="https://x.com/liu7193" target="_blank" rel="noopener noreferrer">在 X 上联系 JimLiu ↗</a>
+          </section>
+        </div>
+        <article class="prose">
+          <p class="callout">本站不会要求你通过公开渠道发送密码、验证码、身份证明或支付信息。请不要在 Issue 或公开帖中发布敏感数据。</p>
+          <h2>反馈时建议附上的信息</h2>
+          <ul>
+            <li>相关页面 URL（或扩展版本号、浏览器环境）；</li>
+            <li>实际看到的现象与预期行为；</li>
+            <li>如果是内容修正，可附上可公开核验的原始来源链接。</li>
+          </ul>
+        </article>
+      </div>
     </main>
-    <section class="wechat-promo" aria-labelledby="wechat-follow-title"><div class="wechat-promo__desktop"><img src="/wechat-smart-concise.webp" width="2368" height="624" decoding="async" alt="微信搜一搜：智简 Smart&amp;Concise 公众号二维码" /></div><div class="wechat-promo__mobile"><span class="wechat-promo__qr" aria-hidden="true"><img src="/wechat-smart-concise.webp" width="2368" height="624" decoding="async" alt="" /></span><div class="wechat-promo__copy"><p>关注公众号</p><h2 id="wechat-follow-title">智简 Smart&amp;Concise</h2><span>微信搜一搜，获取独立开发与 AI 实践更新。</span></div></div></section>
-    <footer class="site-footer"><p>© 2026 Concitech · Independent work by JimLiu.</p><nav aria-label="页脚导航"><a href="/notes">Notes</a><a href="/privacy">Privacy</a><a href="/editorial-policy">Editorial policy</a></nav></footer>
+    <section class="wechat-wrap" aria-labelledby="wechat-follow-title">
+      <div class="wechat-card">
+        <div class="wechat-qr" aria-hidden="true">
+          <img src="/wechat-smart-concise.webp" width="2368" height="624" decoding="async" alt="" />
+        </div>
+        <div class="wechat-copy">
+          <span class="wechat-badge">微信公众号</span>
+          <h2 id="wechat-follow-title">智简 Smart&amp;Concise</h2>
+          <p>微信扫码或搜一搜，获取独立开发、AI 日报与工程实践更新。</p>
+        </div>
+        <div class="wechat-actions">
+          <button type="button" class="button button-sm" data-copy-wechat="智简 Smart&Concise">复制公众号名</button>
+        </div>
+      </div>
+    </section>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="/" aria-label="Concitech 首页"><svg class="brand-mark" viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14171A"/><path d="M21.2 10.6a7.5 7.5 0 1 0 0 10.8" stroke="#FAF9F6" stroke-width="2.8" stroke-linecap="round"/><circle cx="22.4" cy="16" r="2.6" fill="#3B82F6"/></svg><span class="brand-wordmark">Concitech<em>.</em></span></a>
+          <p>由独立开发者 JimLiu 维护的技术内容平台，整合 AI 日报、个人技术博客与可复查的原创工程笔记。</p>
+        </div>
+        <div class="footer-col">
+          <h3>内容导航</h3>
+          <ul>
+            <li><a href="/">技术周报</a></li>
+            <li><a href="/#library">跨站检索</a></li>
+            <li><a href="/notes">开发笔记</a></li>
+            <li><a href="/projects">独立项目</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>站点信息</h3>
+          <ul>
+            <li><a href="/about">关于本站</a></li>
+            <li><a href="/contact">联系与反馈</a></li>
+            <li><a href="/privacy">隐私政策</a></li>
+            <li><a href="/editorial-policy">编辑与内容原则</a></li>
+            <li><a href="/feed.xml">RSS 订阅</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Concitech · Independent work by JimLiu.</p>
+        <p>生态站点：<a href="https://ai.concitech.org/" target="_blank" rel="noopener noreferrer">ai.concitech.org</a> · <a href="https://blog.concitech.org/" target="_blank" rel="noopener noreferrer">blog.concitech.org</a></p>
+      </div>
+    </footer>
+    <script type="module" src="/site.js"></script>
     <script type="module" src="/webmcp.js"></script>
   </body>
 </html>

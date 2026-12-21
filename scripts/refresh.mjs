@@ -11,7 +11,7 @@ async function source(host) {
 const notes = readdirSync('notes').filter(name=>name.endsWith('.html')).map(name=>{
   const html = read('notes/' + name);
   const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
-  return {kind:'note', title:data.headline, date:data.dateModified, url:data.mainEntityOfPage};
+  return {kind:'note', title:data.headline, description:data.description, date:data.dateModified, url:data.mainEntityOfPage};
 });
 const [ai,blog] = await Promise.all(['ai','blog'].map(source));
 const previous = existsSync('library.json') ? read('library.json') : '[]';

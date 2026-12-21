@@ -8,10 +8,21 @@
     <meta name="author" content="JimLiu" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://concitech.org/about" />
-    <link rel="icon" href="/icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Concitech" />
+    <meta property="og:title" content="关于 Concitech — 独立项目与作者说明" />
+    <meta property="og:description" content="了解 Concitech、JimLiu 和这个独立项目站发布内容的方式。" />
+    <meta property="og:url" content="https://concitech.org/about" />
+    <meta property="og:image" content="https://concitech.org/icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="关于 Concitech — 独立项目与作者说明" />
+    <meta name="twitter:description" content="了解 Concitech、JimLiu 和这个独立项目站发布内容的方式。" />
+    <link rel="alternate" type="application/rss+xml" title="Concitech 技术更新" href="/feed.xml" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" href="/icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css" />
     <script type="text/javascript">
       (function(c,l,a,r,i,t,y){
@@ -22,32 +33,122 @@
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main">跳至正文</a>
     <header class="site-header">
-      <a class="brand" href="/" aria-label="Concitech 首页">concitech<span>.</span></a>
-      <nav class="site-nav" aria-label="主导航"><a href="/">首页</a><a href="/notes">笔记</a><a href="/projects">项目</a><a aria-current="page" href="/about">关于</a><a href="/contact">联系</a></nav>
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Concitech 首页"><svg class="brand-mark" viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14171A"/><path d="M21.2 10.6a7.5 7.5 0 1 0 0 10.8" stroke="#FAF9F6" stroke-width="2.8" stroke-linecap="round"/><circle cx="22.4" cy="16" r="2.6" fill="#3B82F6"/></svg><span class="brand-wordmark">Concitech<em>.</em></span></a>
+        <nav class="site-nav" aria-label="主导航">
+          <a href="/">周报</a>
+          <a href="/notes">笔记</a>
+          <a href="/projects">项目</a>
+          <a aria-current="page" href="/about">关于</a>
+          <a href="/contact">联系</a>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="search-trigger" data-open-search aria-label="跨站搜索 (快捷键 /)"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="search-label">搜索</span><kbd class="kbd">/</kbd></button>
+          <a class="icon-btn" href="/feed.xml" aria-label="订阅 RSS" title="RSS 订阅"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 14.5a1 1 0 1 0 2 0 1 1 0 0 0-2 0z" fill="currentColor"/><path d="M5 10.5a4.5 4.5 0 0 1 4.5 4.5M5 6.5a8.5 8.5 0 0 1 8.5 8.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+          <button type="button" class="icon-btn menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="打开菜单"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 6h13M3.5 10h13M3.5 14h13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+      <nav id="mobile-nav" class="mobile-nav" data-open="false" aria-label="移动端导航">
+        <a href="/"><span>周报</span><span aria-hidden="true">→</span></a>
+        <a href="/notes"><span>笔记</span><span aria-hidden="true">→</span></a>
+        <a href="/projects"><span>项目</span><span aria-hidden="true">→</span></a>
+        <a aria-current="page" href="/about"><span>关于</span><span aria-hidden="true">→</span></a>
+        <a href="/contact"><span>联系</span><span aria-hidden="true">→</span></a>
+        <div class="mobile-nav-divider"></div>
+        <a href="/#library"><span>跨站检索</span><span aria-hidden="true">→</span></a>
+        <a href="/feed.xml"><span>RSS 订阅</span><span aria-hidden="true">↗</span></a>
+      </nav>
     </header>
-    <main class="content-shell">
-      <a class="breadcrumb" href="/">← 返回首页</a>
-      <p class="eyebrow"><span class="dot"></span>about concitech</p>
-      <h1>一个把项目做出来，也把过程说明白的个人站点。</h1>
-      <p class="page-intro">Concitech 由 JimLiu 维护，用于发布独立开发的工具、项目说明和技术笔记。</p>
-      <article class="prose">
-        <h2>为什么有这个站</h2>
-        <p>很多个人项目最终只留下一个链接，用户很难判断它解决什么问题、是否仍在维护、数据会如何被处理。Concitech 试图补上这些必要信息：项目入口之外，还提供背景、功能范围、使用限制和联系渠道。</p>
-        <p>这里的内容来自我实际维护的作品和开发记录。站点不会把第三方文章重新包装成自己的内容，也不会把自动生成的页面当作独立项目发布。</p>
-        <h2>我关注的方向</h2>
-        <ul>
-          <li>让内容收集、整理和知识沉淀更顺畅的浏览器工具；</li>
-          <li>小而明确的 Web 工具，以及它们背后的可靠边界；</li>
-          <li>能帮助后来者理解问题的工程笔记和实践复盘。</li>
-        </ul>
-        <h2>作者与维护</h2>
-        <p>JimLiu 是本站作者与维护者。项目源代码、更新和问题跟踪会尽量放在公开可访问的位置；Twitter/X 内容与 GitHub 资料是了解最新动态的补充渠道，而本网站负责提供稳定的项目说明。</p>
-        <p>如需查看项目背后的具体实现，可从 <a href="/notes">开发笔记</a> 开始。如需联系作者、报告内容错误或提出项目建议，请访问 <a href="/contact">联系页面</a>。有关本站的内容标准，请阅读 <a href="/editorial-policy">编辑与内容原则</a>。</p>
-      </article>
+    <main id="main" class="content-shell">
+      <div class="single-col">
+        <a class="breadcrumb" href="/">← 返回周报首页</a>
+        <div class="page-hero">
+          <p class="eyebrow"><span class="dot"></span>about concitech</p>
+          <h1>一个把项目做出来，也把过程说明白的个人站点。</h1>
+          <p class="page-intro">Concitech 由 JimLiu 维护，用于发布独立开发的工具、项目说明和技术笔记，并聚合三个站点的公开技术内容。</p>
+        </div>
+        <div class="ecosystem-grid" aria-label="Concitech 三站生态">
+          <a class="eco-card" href="/">
+            <span>concitech.org</span>
+            <strong>主站 · 技术周报</strong>
+            <p>14 期关键词趋势观察、跨站全文检索与原创工程实战笔记。</p>
+          </a>
+          <a class="eco-card" href="https://ai.concitech.org/" target="_blank" rel="noopener noreferrer">
+            <span>ai.concitech.org ↗</span>
+            <strong>AI 日报与深度长文</strong>
+            <p>每日中英双语 AI 新闻筛选、深度解读与原始来源链接。</p>
+          </a>
+          <a class="eco-card" href="https://blog.concitech.org/" target="_blank" rel="noopener noreferrer">
+            <span>blog.concitech.org ↗</span>
+            <strong>个人技术博客</strong>
+            <p>围绕 Web 基础、工程实践与长期开发经验的原创文章。</p>
+          </a>
+        </div>
+        <article class="prose">
+          <h2>为什么有这个站</h2>
+          <p>很多个人项目最终只留下一个链接，用户很难判断它解决什么问题、是否仍在维护、数据会如何被处理。Concitech 试图补上这些必要信息：项目入口之外，还提供背景、功能范围、使用限制和联系渠道。</p>
+          <p>这里的内容来自我实际维护的作品和开发记录。站点不会把第三方文章重新包装成自己的内容，也不会把自动生成的页面当作独立项目发布。</p>
+          <h2>我关注的方向</h2>
+          <ul>
+            <li>让内容收集、整理和知识沉淀更顺畅的浏览器工具；</li>
+            <li>小而明确的 Web 工具，以及它们背后的可靠边界；</li>
+            <li>能帮助后来者理解问题的工程笔记和实践复盘。</li>
+          </ul>
+          <h2>作者与维护</h2>
+          <p>JimLiu 是本站作者与维护者。项目源代码、更新和问题跟踪会尽量放在公开可访问的位置；Twitter/X 内容与 GitHub 资料是了解最新动态的补充渠道，而本网站负责提供稳定的项目说明。</p>
+          <p>如需查看项目背后的具体实现，可从 <a href="/notes">开发笔记</a> 开始。如需联系作者、报告内容错误或提出项目建议，请访问 <a href="/contact">联系页面</a>。有关本站的内容标准，请阅读 <a href="/editorial-policy">编辑与内容原则</a>。</p>
+        </article>
+      </div>
     </main>
-    <section class="wechat-promo" aria-labelledby="wechat-follow-title"><div class="wechat-promo__desktop"><img src="/wechat-smart-concise.webp" width="2368" height="624" decoding="async" alt="微信搜一搜：智简 Smart&amp;Concise 公众号二维码" /></div><div class="wechat-promo__mobile"><span class="wechat-promo__qr" aria-hidden="true"><img src="/wechat-smart-concise.webp" width="2368" height="624" decoding="async" alt="" /></span><div class="wechat-promo__copy"><p>关注公众号</p><h2 id="wechat-follow-title">智简 Smart&amp;Concise</h2><span>微信搜一搜，获取独立开发与 AI 实践更新。</span></div></div></section>
-    <footer class="site-footer"><p>© 2026 Concitech · Independent work by JimLiu.</p><nav aria-label="页脚导航"><a href="/notes">Notes</a><a href="/privacy">Privacy</a><a href="/editorial-policy">Editorial policy</a></nav></footer>
+    <section class="wechat-wrap" aria-labelledby="wechat-follow-title">
+      <div class="wechat-card">
+        <div class="wechat-qr" aria-hidden="true">
+          <img src="/wechat-smart-concise.webp" width="2368" height="624" decoding="async" alt="" />
+        </div>
+        <div class="wechat-copy">
+          <span class="wechat-badge">微信公众号</span>
+          <h2 id="wechat-follow-title">智简 Smart&amp;Concise</h2>
+          <p>微信扫码或搜一搜，获取独立开发、AI 日报与工程实践更新。</p>
+        </div>
+        <div class="wechat-actions">
+          <button type="button" class="button button-sm" data-copy-wechat="智简 Smart&Concise">复制公众号名</button>
+        </div>
+      </div>
+    </section>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="/" aria-label="Concitech 首页"><svg class="brand-mark" viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14171A"/><path d="M21.2 10.6a7.5 7.5 0 1 0 0 10.8" stroke="#FAF9F6" stroke-width="2.8" stroke-linecap="round"/><circle cx="22.4" cy="16" r="2.6" fill="#3B82F6"/></svg><span class="brand-wordmark">Concitech<em>.</em></span></a>
+          <p>由独立开发者 JimLiu 维护的技术内容平台，整合 AI 日报、个人技术博客与可复查的原创工程笔记。</p>
+        </div>
+        <div class="footer-col">
+          <h3>内容导航</h3>
+          <ul>
+            <li><a href="/">技术周报</a></li>
+            <li><a href="/#library">跨站检索</a></li>
+            <li><a href="/notes">开发笔记</a></li>
+            <li><a href="/projects">独立项目</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>站点信息</h3>
+          <ul>
+            <li><a href="/about">关于本站</a></li>
+            <li><a href="/contact">联系与反馈</a></li>
+            <li><a href="/privacy">隐私政策</a></li>
+            <li><a href="/editorial-policy">编辑与内容原则</a></li>
+            <li><a href="/feed.xml">RSS 订阅</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Concitech · Independent work by JimLiu.</p>
+        <p>生态站点：<a href="https://ai.concitech.org/" target="_blank" rel="noopener noreferrer">ai.concitech.org</a> · <a href="https://blog.concitech.org/" target="_blank" rel="noopener noreferrer">blog.concitech.org</a></p>
+      </div>
+    </footer>
+    <script type="module" src="/site.js"></script>
     <script type="module" src="/webmcp.js"></script>
   </body>
 </html>
