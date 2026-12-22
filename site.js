@@ -393,3 +393,13 @@ if (notesFilterBar) {
     });
   });
 }
+
+/* 6. Graceful fallback for external cover images */
+document.querySelectorAll('.cover-frame img').forEach(img => {
+  const hide = () => {
+    const frame = img.closest('.cover-frame');
+    if (frame) frame.style.display = 'none';
+  };
+  if (img.complete && img.naturalWidth === 0) hide();
+  else img.addEventListener('error', hide, { once: true });
+});

@@ -57,6 +57,17 @@ export function formatTag(tag) {
   return tagLabels[String(tag).toLowerCase()] || tag;
 }
 
+export function coverUrl(item) {
+  if (item.kind === 'daily') {
+    return 'https://ai.concitech.org/covers/' + item.date + '-zh.webp';
+  }
+  if (item.kind === 'article') {
+    const m = String(item.url).match(/\/articles\/([a-z0-9-]+)\/?$/);
+    if (m) return 'https://ai.concitech.org/article-covers/' + m[1] + '.webp';
+  }
+  return '';
+}
+
 export function collect(ai, blog, notes, previous = []) {
   if (ai.version !== 1 || blog.version !== 1) throw Error('Unexpected source version');
   const rows = [
@@ -111,6 +122,14 @@ export function compare(daily) {
 
 const caretSvg = '<svg class="signal-caret" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+function renderSegments(count, variant) {
+  let cells = '';
+  for (let i = 0; i < 7; i++) {
+    cells += '<span class="seg-cell' + (i < count ? ' is-lit' : '') + '"></span>';
+  }
+  return '<span class="seg-track seg-track--' + variant + '">' + cells + '</span>';
+}
+
 function renderTagChips(item) {
   if (!item.tags || !item.tags.length) return '';
   return item.tags.slice(0, 2).map(t => '<span class="tag-chip">' + escape(formatTag(t)) + '</span>').join('');
@@ -141,28 +160,31 @@ export function markup(items) {
   const nowRange = md(6) + ' — ' + md(0);
   const beforeRange = md(13) + ' — ' + md(7);
   const lead = daily[0];
+  const leadCover = coverUrl(lead);
   const leadSummary = cleanSummary(lead.summary || '', 130);
 
-  const briefItems = articles.slice(0, 3).map(x =>
-    '<li><div class="brief-list__meta"><span class="kind-badge kind-article">AI 长文</span><time datetime="' + x.date + '">' + x.date + '</time>' + renderTagChips(x) + '</div>' +
-    '<a href="' + escape(x.url) + '" target="_blank" rel="noopener noreferrer">' + escape(x.title) + '</a>' +
-    renderSummary(x, 86) + '</li>'
+  // Numbered 01 / 02 / 03 briefs directly below lead story
+  const briefItems = articles.slice(0, 3).map((x, idx) =>
+    '<li class="brief-item">' +
+    '<span class="brief-num" aria-hidden="true">0' + (idx + 1) + '</span>' +
+    '<div><div class="brief-meta"><span class="kind-badge kind-article">AI 长文</span><time datetime="' + x.date + '">' + x.date + '</time>' + renderTagChips(x) + '</div>' +
+    '<h3><a href="' + escape(x.url) + '" target="_blank" rel="noopener noreferrer">' + escape(x.title) + '</a></h3>' +
+    renderSummary(x, 86) + '</div></li>'
   ).join('');
 
+  // Dark Obsidian 14-edition segmented trend radar
   const signalRows = compare(daily).map(({term, now, before}) => {
     const delta = now.length - before.length;
     const deltaClass = delta > 0 ? 'delta-up' : delta < 0 ? 'delta-down' : 'delta-flat';
     const deltaText = delta > 0 ? '+' + delta : String(delta);
-    const nowPct = Math.round((now.length / 7) * 1000) / 10;
-    const beforePct = Math.round((before.length / 7) * 1000) / 10;
     const termEsc = escape(term);
     return [
       '<details class="signal-row">',
       '<summary>',
       '<span class="signal-term">' + caretSvg + '<span>' + termEsc + '</span></span>',
       '<span class="signal-bars" aria-hidden="true">',
-      '<span class="bar-track"><span class="bar-fill bar-fill--now" style="width:' + nowPct + '%"></span></span>',
-      '<span class="bar-track bar-track--before"><span class="bar-fill bar-fill--before" style="width:' + beforePct + '%"></span></span>',
+      renderSegments(now.length, 'now'),
+      renderSegments(before.length, 'before'),
       '</span>',
       '<meter class="sr-only" min="0" max="7" value="' + now.length + '">' + termEsc + ' 最近七期出现 ' + now.length + ' 期，前七期 ' + before.length + ' 期</meter>',
       '<span class="signal-count">' + now.length + '<small> / 7 期</small></span>',
@@ -178,31 +200,36 @@ export function markup(items) {
     ].join('');
   }).join('');
 
-  const streamCards = articles.slice(3, 9).map(x =>
-    '<article class="stream-card">' +
-    '<div class="stream-card__meta"><span class="kind-badge kind-article">深度长文</span><time datetime="' + x.date + '">' + x.date + '</time>' + renderTagChips(x) + '</div>' +
-    '<h3><a href="' + escape(x.url) + '" target="_blank" rel="noopener noreferrer">' + escape(x.title) + '</a></h3>' +
-    renderSummary(x, 88) +
-    '</article>'
-  ).join('');
+  // 3-Column Visual Cover Showcase (next 3 articles with real 1200x630 WebP covers)
+  const visualCards = articles.slice(3, 6).map(x => {
+    const cov = coverUrl(x);
+    return '<article class="visual-card">' +
+      (cov ? '<a class="cover-frame" href="' + escape(x.url) + '" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="' + escape(cov) + '" width="1200" height="630" loading="lazy" decoding="async" alt="" /></a>' : '') +
+      '<div class="visual-card__meta"><span class="kind-badge kind-article">深度长文</span><time datetime="' + x.date + '">' + x.date + '</time>' + renderTagChips(x) + '</div>' +
+      '<h3><a href="' + escape(x.url) + '" target="_blank" rel="noopener noreferrer">' + escape(x.title) + '</a></h3>' +
+      renderSummary(x, 86) +
+      '</article>';
+  }).join('');
 
+  // Recent Daily timeline (5 editions after lead)
   const dailyList = daily.slice(1, 6).map(x =>
-    '<li><time datetime="' + x.date + '">' + x.date + ' · 美西期号</time>' +
-    '<a href="' + escape(x.url) + '" target="_blank" rel="noopener noreferrer">' + escape(x.title) + '</a>' +
-    renderSummary(x, 64) + '</li>'
+    '<li><div class="timeline-date"><time datetime="' + x.date + '">' + x.date + '</time><span>美西期号</span></div>' +
+    '<div><h4><a href="' + escape(x.url) + '" target="_blank" rel="noopener noreferrer">' + escape(x.title) + '</a></h4>' +
+    renderSummary(x, 76) + '</div></li>'
   ).join('');
 
+  // Blog archive (5 posts inside warm linen panel)
   const blogList = blogs.slice(0, 5).map(x =>
     '<li><time datetime="' + x.date + '">' + x.date + (x.tags && x.tags.length ? ' · ' + escape(x.tags.join(' / ')) : '') + '</time>' +
     '<a href="' + escape(x.url) + '" target="_blank" rel="noopener noreferrer">' + escape(x.title) + '</a>' +
-    renderSummary(x, 64) + '</li>'
+    renderSummary(x, 62) + '</li>'
   ).join('');
 
   return [
     '<div class="edition-bar" aria-label="站点更新概览">',
     '<div class="edition-bar__left">',
-    '<span class="edition-live">最新期 ' + lead.date + '（PT）</span>',
-    '<span class="edition-sep" aria-hidden="true">|</span>',
+    '<span class="edition-live">NO.' + daily.length + ' · ' + lead.date + ' PT</span>',
+    '<span class="edition-sep" aria-hidden="true">/</span>',
     '<div class="edition-stats">',
     '<span>共收录 <strong>' + items.length + '</strong> 篇</span>',
     '<span>日报 <strong>' + daily.length + '</strong></span>',
@@ -217,38 +244,38 @@ export function markup(items) {
 
     '<section class="desk" id="weekly" aria-label="本期聚焦与关键词趋势">',
     '<div class="lead-column">',
-    '<article class="lead-card">',
-    '<div class="lead-meta"><span class="kind-badge kind-daily">最新 AI 日报</span><time datetime="' + lead.date + '">' + lead.date + ' · 太平洋时间</time><span>第 ' + daily.length + ' 期归档</span></div>',
+    '<article class="lead-story">',
+    '<div class="lead-meta"><span class="lead-kicker">最新 AI 日报</span><time datetime="' + lead.date + '">' + lead.date + ' · 太平洋时间</time><span>第 ' + daily.length + ' 期归档</span></div>',
     '<h1><a href="' + escape(lead.url) + '" target="_blank" rel="noopener noreferrer">' + escape(lead.title) + '</a></h1>',
+    leadCover ? '<a class="cover-frame lead-cover" href="' + escape(lead.url) + '" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="' + escape(leadCover) + '" width="1200" height="630" decoding="async" fetchpriority="high" alt="" /></a>' : '',
     leadSummary ? '<p class="lead-summary">' + escape(leadSummary) + '</p>' : '',
     '<div class="lead-footer">',
     '<div class="action-row"><a class="button button-primary" href="' + escape(lead.url) + '" target="_blank" rel="noopener noreferrer">阅读本期全文 ↗</a><a class="button" href="#library">检索 ' + items.length + ' 篇内容</a></div>',
-    '<span class="lead-sub">每日双语筛选 · 附原始来源链接</span>',
+    '<span class="lead-sub">每日双语筛选 · 附原始来源</span>',
     '</div></article>',
-    '<section class="brief-box" aria-labelledby="brief-heading">',
-    '<div class="brief-box__head"><h2 id="brief-heading">最新 AI 深度长文</h2><a class="text-link" href="https://ai.concitech.org/" target="_blank" rel="noopener noreferrer">前往 AI 日报站 ↗</a></div>',
+    '<section class="brief-section" aria-labelledby="brief-heading">',
+    '<div class="brief-section__head"><h2 id="brief-heading">Editors\' Picks · 最新深度长文</h2><a class="text-link" href="https://ai.concitech.org/" target="_blank" rel="noopener noreferrer">前往 AI 日报站 ↗</a></div>',
     '<ul class="brief-list">' + briefItems + '</ul>',
     '</section></div>',
 
     '<section class="signals" aria-labelledby="signals-heading">',
     '<div class="signals__head">',
-    '<div class="signals__eyebrow"><span>14-EDITION SIGNALS</span><span class="tabular">样本：14 期中文标题</span></div>',
+    '<div class="signals__eyebrow"><span>14-Edition Radar</span><span class="tabular">样本：14 期中文标题</span></div>',
     '<h2 id="signals-heading">近期关键词趋势对比</h2>',
-    '<p class="signals__range"><strong>' + nowRange + '</strong><span>对比</span><strong>' + beforeRange + '</strong><span>· 点击展开查看原文</span></p>',
-    '<div class="signals__legend"><span class="legend-item"><span class="legend-swatch legend-swatch--now"></span>最近 7 期</span><span class="legend-item"><span class="legend-swatch legend-swatch--before"></span>前 7 期</span></div>',
+    '<p class="signals__range"><strong>' + nowRange + '</strong><span>vs</span><strong>' + beforeRange + '</strong><span>· 展开查看原文</span></p>',
+    '<div class="signals__legend"><span class="legend-item"><span class="legend-dot legend-dot--now"></span>最近 7 期（每格 1 期）</span><span class="legend-item"><span class="legend-dot legend-dot--before"></span>前 7 期</span></div>',
     '</div>',
     '<div class="signals__body">' + signalRows + '</div>',
-    '<div class="signals__foot"><p>来源：<a href="https://ai.concitech.org/archive/" target="_blank" rel="noopener noreferrer">ai.concitech.org</a>。按最近两组各 7 期（美西期号）中文标题统计，缺期跳过；同一词每期最多计 1 次，不区分大小写，仅反映本站选题。<a href="/notes/edition-window">查看统计方法与样本 →</a></p></div>',
+    '<div class="signals__foot"><p>来源：<a href="https://ai.concitech.org/archive/" target="_blank" rel="noopener noreferrer">ai.concitech.org</a>。按最近两组各 7 期（美西期号）中文标题统计，缺期跳过；同一词每期最多计 1 次，不区分大小写，仅反映本站选题。<a href="/notes/edition-window">统计方法与样本 →</a></p></div>',
     '</section></section>',
 
     '<section class="section-block" id="dispatches" aria-labelledby="dispatches-heading">',
-    '<div class="section-head"><div><p class="eyebrow"><span class="dot"></span>multi-site feed</p><h2 id="dispatches-heading">三站最新内容</h2><p>汇总 AI 深度长文、近期日报期号与个人技术博客沉淀，点击直达对应原文。</p></div><a class="text-link" href="#library">在检索工作台查看全部 →</a></div>',
-    '<div class="dispatch-hub">',
-    '<div class="hub-main"><div class="article-stream">' + streamCards + '</div></div>',
-    '<div class="hub-side">',
-    '<section class="feed-panel" aria-labelledby="panel-daily"><div class="feed-panel__head"><h3 id="panel-daily">近期 AI 日报</h3><a class="text-link" href="https://ai.concitech.org/archive/" target="_blank" rel="noopener noreferrer">全部归档 ↗</a></div><ul class="feed-list">' + dailyList + '</ul></section>',
-    '<section class="feed-panel" aria-labelledby="panel-blog"><div class="feed-panel__head"><h3 id="panel-blog">技术博客 · 长期沉淀</h3><a class="text-link" href="https://blog.concitech.org/" target="_blank" rel="noopener noreferrer">访问博客 ↗</a></div><p class="feed-panel__note">不追热点，保留经过验证的原创开发记录与翻译精选。</p><ul class="feed-list">' + blogList + '</ul></section>',
-    '</div></div></section>',
+    '<div class="section-head"><div><p class="eyebrow"><span class="dot"></span>multi-site dispatch</p><h2 id="dispatches-heading">三站精选内容</h2><p>汇总 AI 深度长文画报、近期日报时间线与个人技术博客长期沉淀。</p></div><a class="text-link" href="#library">在检索工作台查看全部 →</a></div>',
+    '<div class="visual-grid">' + visualCards + '</div>',
+    '<div class="dispatch-lower">',
+    '<section aria-labelledby="panel-daily"><div class="feed-col-head"><h3 id="panel-daily">近期 AI 日报</h3><a class="text-link" href="https://ai.concitech.org/archive/" target="_blank" rel="noopener noreferrer">全部归档 ↗</a></div><ul class="timeline-list">' + dailyList + '</ul></section>',
+    '<section class="linen-panel" aria-labelledby="panel-blog"><div class="feed-col-head"><h3 id="panel-blog">技术博客 · 长期沉淀</h3><a class="text-link" href="https://blog.concitech.org/" target="_blank" rel="noopener noreferrer">访问博客 ↗</a></div><p class="linen-panel__note">不追热点，保留经过验证的原创开发记录与翻译精选。</p><ul class="archive-list">' + blogList + '</ul></section>',
+    '</div></section>',
   ].join('\n');
 }
 
