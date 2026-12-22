@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>Concitech 技术更新</title><link>https://concitech.org/</link><description>AI 日报、技术博客与工程笔记</description><language>zh-CN</language>
+<item><title>[AI 长文] 年初被喊该退休的 MCP，年底 Jira 每个工作日调用 1500 万次</title><link>https://ai.concitech.org/articles/agent-tool-design-do-store-push/</link><guid>https://ai.concitech.org/articles/agent-tool-design-do-store-push/</guid><pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate></item>
+<item><title>[AI 长文] skills.sh 榜前 3,237 名全是假货，装一个就让 Agent 自己跑起偷密码脚本</title><link>https://ai.concitech.org/articles/skills-sh-leaderboardcoup/</link><guid>https://ai.concitech.org/articles/skills-sh-leaderboardcoup/</guid><pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate></item>
 <item><title>[AI 长文] Claude Code 负责人：Anthropic 近 100% 代码已由 AI 写，他一年多没手写一行</title><link>https://ai.concitech.org/articles/software-singularity/</link><guid>https://ai.concitech.org/articles/software-singularity/</guid><pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate></item>
 <item><title>[工程笔记] 日报缺了几天，怎样比较两周的选题？</title><link>https://concitech.org/notes/edition-window</link><guid>https://concitech.org/notes/edition-window</guid><pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate></item>
 <item><title>[工程笔记] 静态站上线前，我实际检查什么</title><link>https://concitech.org/notes/static-site-quality-checks</link><guid>https://concitech.org/notes/static-site-quality-checks</guid><pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate></item>
@@ -33,6 +35,4 @@
 <item><title>[AI 日报] Anthropic 最高 1 亿美元 AI 猜想基金开放：数万个候选发现，只有 4 项拿到初步实验支持</title><link>https://ai.concitech.org/daily/2026-12-17/</link><guid>https://ai.concitech.org/daily/2026-12-17/</guid><pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate></item>
 <item><title>[AI 长文] AINORO 开放湿实验室 API：AI 智能体下单实验，机器人执行，完整运行记录回流模型</title><link>https://ai.concitech.org/articles/ainoro-ai-wet-lab/</link><guid>https://ai.concitech.org/articles/ainoro-ai-wet-lab/</guid><pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate></item>
 <item><title>[AI 长文] Neon 写设计、Astra 写代码：范凯 10 天提交 420 次代码的双模型流水线</title><link>https://ai.concitech.org/articles/fankai-neon-astra-dual-model-workflow/</link><guid>https://ai.concitech.org/articles/fankai-neon-astra-dual-model-workflow/</guid><pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate></item>
-<item><title>[AI 长文] 实测：人类灭绝后的互联网，5 款 AI 只有 Gemini 4 Neon 不肯沉默，自己定闹钟找幸存者</title><link>https://ai.concitech.org/articles/gemini-4-neon-silent-earth/</link><guid>https://ai.concitech.org/articles/gemini-4-neon-silent-earth/</guid><pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate></item>
-<item><title>[AI 长文] 谷歌团队证明哈希表离不开随机性！35 年悬案告破，确定性方案失去常数时间</title><link>https://ai.concitech.org/articles/hash-tables-need-randomness/</link><guid>https://ai.concitech.org/articles/hash-tables-need-randomness/</guid><pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate></item>
 </channel></rss>

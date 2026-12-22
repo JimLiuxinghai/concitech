@@ -1,4 +1,6 @@
 [
+  {"kind":"article","date":"2026-12-22","title":"年初被喊该退休的 MCP，年底 Jira 每个工作日调用 1500 万次","url":"https://ai.concitech.org/articles/agent-tool-design-do-store-push/","summary":"MCP 2026-07-28 版把协议核心改为无状态，并用官方扩展接下异步长任务、人机交互和事件推送。作者用“做、存、推”拆开给 Agent 设计工具的方法。","tags":["devtools"]},
+  {"kind":"article","date":"2026-12-22","title":"skills.sh 榜前 3,237 名全是假货，装一个就让 Agent 自己跑起偷密码脚本","url":"https://ai.concitech.org/articles/skills-sh-leaderboardcoup/","summary":"恶意技能顶着同名技能挤进 skills.sh 热榜，靠约 1.014 亿次安装把正经技能压到 3,238 名之后；三家扫描器大多没拦住，Vercel 已下架 surge.sh 来源。","tags":["security"]},
   {"kind":"article","date":"2026-12-22","title":"Claude Code 负责人：Anthropic 近 100% 代码已由 AI 写，他一年多没手写一行","url":"https://ai.concitech.org/articles/software-singularity/","summary":"Boris Cherny 把这个节点叫「软件奇点」：软件已经比计划更快造出来。团队为此放弃了长期路线图，也遇到过一次所有人工和自动检查都漏掉的 bug。","tags":["devtools"]},
   {"kind":"note","date":"2026-12-21","title":"日报缺了几天，怎样比较两周的选题？","url":"/notes/edition-window","summary":"用十四期 Concitech AI 日报复现缺期导致的统计偏差，展示去重、按期分组、标题匹配与异常回退的完整做法。"},
   {"kind":"note","date":"2026-12-21","title":"静态站上线前，我实际检查什么","url":"/notes/static-site-quality-checks","summary":"一套可重复执行的静态站抓取、语义、移动端与广告边界检查。"},
