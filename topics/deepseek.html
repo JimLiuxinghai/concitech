@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DeepSeek 开发实践与技术追踪 · Concitech</title>
+    <meta name="description" content="怎样区分模型能力和工具链的影响？比较两个编程助手时，先固定仓库版本、任务说明和通过条件。记录具体模型版本、上下文预算、可用工具和重试次数，避免把自动重试带来的提升都算给模型。" />
+    <meta name="author" content="JimLiu" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://concitech.org/topics/deepseek" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Concitech" />
+    <meta property="og:title" content="DeepSeek 开发实践与技术追踪 · Concitech" />
+    <meta property="og:description" content="怎样区分模型能力和工具链的影响？比较两个编程助手时，先固定仓库版本、任务说明和通过条件。记录具体模型版本、上下文预算、可用工具和重试次数，避免把自动重试带来的提升都算给模型。" />
+    <meta property="og:url" content="https://concitech.org/topics/deepseek" />
+    <meta property="og:image" content="https://concitech.org/icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="DeepSeek 开发实践与技术追踪 · Concitech" />
+    <meta name="twitter:description" content="怎样区分模型能力和工具链的影响？比较两个编程助手时，先固定仓库版本、任务说明和通过条件。记录具体模型版本、上下文预算、可用工具和重试次数，避免把自动重试带来的提升都算给模型。" />
+    <link rel="alternate" type="application/rss+xml" title="Concitech 技术更新" href="/feed.xml" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" href="/icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Serif+SC:wght@600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="text/javascript">
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "y59kdxo6uz");
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳至正文</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Concitech 首页"><svg class="brand-mark" viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14171A"/><path d="M21.2 10.6a7.5 7.5 0 1 0 0 10.8" stroke="#FAF9F6" stroke-width="2.8" stroke-linecap="round"/><circle cx="22.4" cy="16" r="2.6" fill="#3B82F6"/></svg><span class="brand-wordmark">Concitech<em>.</em></span></a>
+        <nav class="site-nav" aria-label="主导航">
+          <a href="/">周报</a>
+          <a href="/notes">笔记</a>
+          <a href="/projects">项目</a>
+          <a href="/about">关于</a>
+          <a href="/contact">联系</a>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="search-trigger" data-open-search aria-label="跨站搜索 (快捷键 /)"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="search-label">搜索</span><kbd class="kbd">/</kbd></button>
+          <a class="icon-btn" href="/feed.xml" aria-label="订阅 RSS" title="RSS 订阅"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 14.5a1 1 0 1 0 2 0 1 1 0 0 0-2 0z" fill="currentColor"/><path d="M5 10.5a4.5 4.5 0 0 1 4.5 4.5M5 6.5a8.5 8.5 0 0 1 8.5 8.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+          <button type="button" class="icon-btn menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="打开菜单"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 6h13M3.5 10h13M3.5 14h13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+      <nav id="mobile-nav" class="mobile-nav" data-open="false" aria-label="移动端导航">
+        <a href="/"><span>周报</span><span aria-hidden="true">→</span></a>
+        <a href="/notes"><span>笔记</span><span aria-hidden="true">→</span></a>
+        <a href="/projects"><span>项目</span><span aria-hidden="true">→</span></a>
+        <a href="/about"><span>关于</span><span aria-hidden="true">→</span></a>
+        <a href="/contact"><span>联系</span><span aria-hidden="true">→</span></a>
+        <div class="mobile-nav-divider"></div>
+        <a href="/#library"><span>跨站检索</span><span aria-hidden="true">→</span></a>
+        <a href="/feed.xml"><span>RSS 订阅</span><span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main id="main" class="site-shell"><div class="guide"><nav class="guide-links" aria-label="周报与专题"><a href="/weekly">周报归档</a><a href="/topics/agents">AI Agent</a><a href="/topics/claude-code">Claude Code</a><a href="/topics/codex">Codex</a><a href="/topics/deepseek">DeepSeek</a><a href="/topics/mcp">MCP</a></nav><h1>DeepSeek 开发实践与技术追踪</h1><p>怎样区分模型能力和工具链的影响？比较两个编程助手时，先固定仓库版本、任务说明和通过条件。记录具体模型版本、上下文预算、可用工具和重试次数，避免把自动重试带来的提升都算给模型。</p><h2>动手验证</h2><p>第一轮只换模型，第二轮固定模型再换执行框架。每次从干净目录开始，保存首次通过时间、工具调用次数、最终差异和实际费用。失败任务也要计入总费用。</p><p>例如十次任务共花费 6 元，只有三次通过验收，每次成功的平均成本就是 2 元。若两个框架无法使用同一组工具，把结果标为整套方案的对比，单独列出差异。</p><h2>深度文章与博客</h2><ul><li><small>2026-12-12 · AI 长文</small><br><a href="https://ai.concitech.org/articles/agent-context-engineering-deepseek/">DeepSeek 实测，Agent 纯压缩召回 9/16 项，同步卡 14 秒，异步切换 0.05 毫秒</a></li><li><small>2026-10-08 · AI 长文</small><br><a href="https://ai.concitech.org/articles/deepseek-phase-sensitivity-kv-compression/">DeepSeek 长文检索的“相位弱点”：字节论文测出四 Token 周期</a></li><li><small>2026-10-01 · AI 长文</small><br><a href="https://ai.concitech.org/articles/claude-mods-deepseek-harness-plugin-architecture/">Claude Code推出Mods，DeepSeek把整个Agent拆成插件</a></li><li><small>2026-08-19 · AI 长文</small><br><a href="https://ai.concitech.org/articles/llm-as-a-verifier/">DeepSeek V4 连跑5次，竟超过Fable 5？Agent的算力该换地方了</a></li><li><small>2026-08-18 · AI 长文</small><br><a href="https://ai.concitech.org/articles/jspace-benchmark-audit/">DeepSeek V4 Pro 加个 Skill 就超越 Fable 5？爆火的 J-Space 跑分翻车了</a></li><li><small>2026-08-14 · AI 长文</small><br><a href="https://ai.concitech.org/articles/deepseek-harness-vs-pi/">DeepSeek Harness 与 Pi：两套 Agent Harness，两种复杂度管理方式</a></li></ul><h2>相关日报</h2><ul><li><small>2026-12-14 · AI 日报</small><br><a href="https://ai.concitech.org/daily/2026-12-14/">DeepSeek 甩出 V4.1 Flash：英伟达与昇腾 950DT 双芯训练，模型自己动手操作电脑</a></li><li><small>2026-12-01 · AI 日报</small><br><a href="https://ai.concitech.org/daily/2026-12-01/">亚马逊开源 1.1 万亿参数编程模型，DeepSeek 开源昇腾推理栈</a></li><li><small>2026-10-20 · AI 日报</small><br><a href="https://ai.concitech.org/daily/2026-10-20/">DeepSeek 开源生产推理框架 DeepInfer，PyTorch 同日补齐 TPU 与 Trainium 后端</a></li><li><small>2026-08-31 · AI 日报</small><br><a href="https://ai.concitech.org/daily/2026-08-31/">DeepSeek 开源多模态 Agent 模型，欧盟把 ChatGPT 纳入最高级监管</a></li><li><small>2026-08-21 · AI 日报</small><br><a href="https://ai.concitech.org/daily/2026-08-21/">DeepSeek 多模态上线，Ox Alpha 揭开身份：开放模型竞争与安全议题密集爆发</a></li><li><small>2026-08-16 · AI 日报</small><br><a href="https://ai.concitech.org/daily/2026-08-16/">DeepSeek V4 全系涨价，Stripe 70 亿美元收购 OpenRouter，Codex 开放 1M 上下文</a></li><li><small>2026-08-13 · AI 日报</small><br><a href="https://ai.concitech.org/daily/2026-08-13/">DeepSeek 一天三连：V4 Pro 正式版发布遇事故、Harness 开源、API 全面涨价；Gemini 3.7 Flash 半价登场</a></li><li><small>2026-08-12 · AI 日报</small><br><a href="https://ai.concitech.org/daily/2026-08-12/">DeepSeek V4 Pro 与 Grok 4.6 同日发布，阿里 Meta 相继开源旗舰权重</a></li></ul></div></main>
+    <section class="wechat-wrap" aria-labelledby="wechat-follow-title">
+      <div class="wechat-card">
+        <div class="wechat-qr" aria-hidden="true">
+          <img src="/wechat-smart-concise.webp" width="2368" height="624" decoding="async" alt="" />
+        </div>
+        <div class="wechat-copy">
+          <span class="wechat-badge">微信公众号</span>
+          <h2 id="wechat-follow-title">智简 Smart&amp;Concise</h2>
+          <p>微信扫码或搜一搜，获取独立开发、AI 日报与工程实践更新。</p>
+        </div>
+        <div class="wechat-actions">
+          <button type="button" class="button button-sm" data-copy-wechat="智简 Smart&Concise">复制公众号名</button>
+        </div>
+      </div>
+    </section>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="/" aria-label="Concitech 首页"><svg class="brand-mark" viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1A2436" stroke="rgba(255,255,255,0.16)" stroke-width="1"/><path d="M21.2 10.6a7.5 7.5 0 1 0 0 10.8" stroke="#F4F5F7" stroke-width="2.8" stroke-linecap="round"/><circle cx="22.4" cy="16" r="2.6" fill="#4CE0B3"/></svg><span class="brand-wordmark">Concitech<em>.</em></span></a>
+          <p>由独立开发者 JimLiu 维护的技术内容平台，整合 AI 日报、个人技术博客与可复查的原创工程笔记。</p>
+        </div>
+        <div class="footer-col">
+          <h3>内容导航</h3>
+          <ul>
+            <li><a href="/">技术周报</a></li>
+            <li><a href="/#library">跨站检索</a></li>
+            <li><a href="/notes">开发笔记</a></li>
+            <li><a href="/projects">独立项目</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>站点信息</h3>
+          <ul>
+            <li><a href="/about">关于本站</a></li>
+            <li><a href="/contact">联系与反馈</a></li>
+            <li><a href="/privacy">隐私政策</a></li>
+            <li><a href="/editorial-policy">编辑与内容原则</a></li>
+            <li><a href="/feed.xml">RSS 订阅</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Concitech · Independent work by JimLiu.</p>
+        <p>生态站点：<a href="https://ai.concitech.org/" target="_blank" rel="noopener noreferrer">ai.concitech.org</a> · <a href="https://blog.concitech.org/" target="_blank" rel="noopener noreferrer">blog.concitech.org</a></p>
+      </div>
+    </footer>
+    <script type="module" src="/site.js"></script>
+    <script type="module" src="/webmcp.js"></script>
+  </body>
+</html>

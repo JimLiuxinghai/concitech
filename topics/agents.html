@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Agent 开发实践与技术追踪 · Concitech</title>
+    <meta name="description" content="怎样验证智能体真的完成了任务？用一次小型代码修复测试智能体。准备一个可重复触发的错误，例如日报在午夜后把昨天的文章重复收录。先保存失败测试和预期输出，再让智能体独立处理。" />
+    <meta name="author" content="JimLiu" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://concitech.org/topics/agents" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Concitech" />
+    <meta property="og:title" content="AI Agent 开发实践与技术追踪 · Concitech" />
+    <meta property="og:description" content="怎样验证智能体真的完成了任务？用一次小型代码修复测试智能体。准备一个可重复触发的错误，例如日报在午夜后把昨天的文章重复收录。先保存失败测试和预期输出，再让智能体独立处理。" />
+    <meta property="og:url" content="https://concitech.org/topics/agents" />
+    <meta property="og:image" content="https://concitech.org/icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="AI Agent 开发实践与技术追踪 · Concitech" />
+    <meta name="twitter:description" content="怎样验证智能体真的完成了任务？用一次小型代码修复测试智能体。准备一个可重复触发的错误，例如日报在午夜后把昨天的文章重复收录。先保存失败测试和预期输出，再让智能体独立处理。" />
+    <link rel="alternate" type="application/rss+xml" title="Concitech 技术更新" href="/feed.xml" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" href="/icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Serif+SC:wght@600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="text/javascript">
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "y59kdxo6uz");
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳至正文</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Concitech 首页"><svg class="brand-mark" viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14171A"/><path d="M21.2 10.6a7.5 7.5 0 1 0 0 10.8" stroke="#FAF9F6" stroke-width="2.8" stroke-linecap="round"/><circle cx="22.4" cy="16" r="2.6" fill="#3B82F6"/></svg><span class="brand-wordmark">Concitech<em>.</em></span></a>
+        <nav class="site-nav" aria-label="主导航">
+          <a href="/">周报</a>
+          <a href="/notes">笔记</a>
+          <a href="/projects">项目</a>
+          <a href="/about">关于</a>
+          <a href="/contact">联系</a>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="search-trigger" data-open-search aria-label="跨站搜索 (快捷键 /)"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="search-label">搜索</span><kbd class="kbd">/</kbd></button>
+          <a class="icon-btn" href="/feed.xml" aria-label="订阅 RSS" title="RSS 订阅"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 14.5a1 1 0 1 0 2 0 1 1 0 0 0-2 0z" fill="currentColor"/><path d="M5 10.5a4.5 4.5 0 0 1 4.5 4.5M5 6.5a8.5 8.5 0 0 1 8.5 8.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+          <button type="button" class="icon-btn menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="打开菜单"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 6h13M3.5 10h13M3.5 14h13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+      <nav id="mobile-nav" class="mobile-nav" data-open="false" aria-label="移动端导航">
+        <a href="/"><span>周报</span><span aria-hidden="true">→</span></a>
+        <a href="/notes"><span>笔记</span><span aria-hidden="true">→</span></a>
+        <a href="/projects"><span>项目</span><span aria-hidden="true">→</span></a>
+        <a href="/about"><span>关于</span><span aria-hidden="true">→</span></a>
+        <a href="/contact"><span>联系</span><span aria-hidden="true">→</span></a>
+        <div class="mobile-nav-divider"></div>
+        <a href="/#library"><span>跨站检索</span><span aria-hidden="true">→</span></a>
+        <a href="/feed.xml"><span>RSS 订阅</span><span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main id="main" class="site-shell"><div class="guide"><nav class="guide-links" aria-label="周报与专题"><a href="/weekly">周报归档</a><a href="/topics/agents">AI Agent</a><a href="/topics/claude-code">Claude Code</a><a href="/topics/codex">Codex</a><a href="/topics/deepseek">DeepSeek</a><a href="/topics/mcp">MCP</a></nav><h1>AI Agent 开发实践与技术追踪</h1><p>怎样验证智能体真的完成了任务？用一次小型代码修复测试智能体。准备一个可重复触发的错误，例如日报在午夜后把昨天的文章重复收录。先保存失败测试和预期输出，再让智能体独立处理。</p><h2>动手验证</h2><p>给它两份输入，一份包含跨日的同一链接，一份包含标题相同但链接不同的文章。验收时检查前者只出现一次，后者仍保留两条。把测试放在工作目录之外，避免实现和验收条件一起被改写。</p><p>把失败拆成三类记录。没找到相关文件，先检查检索范围。找到了却改错逻辑，补充反例。结果正确却改动无关文件，收紧可写目录。每次只换一个条件再跑。</p><h2>深度文章与博客</h2><ul><li><small>2026-12-23 · AI 长文</small><br><a href="https://ai.concitech.org/articles/metr-anthropic-agent-oversight-audit/">Anthropic 内部每小时 5 万个智能体团队在线，METR 861 次模拟攻击没被人拦下</a></li><li><small>2026-12-22 · AI 长文</small><br><a href="https://ai.concitech.org/articles/skills-sh-leaderboardcoup/">skills.sh 榜前 3,237 名全是假货，装一个就让 Agent 自己跑起偷密码脚本</a></li><li><small>2026-12-21 · AI 长文</small><br><a href="https://ai.concitech.org/articles/always-on-agent-mostly-asleep/">Anthropic 官方指南：全天候 Agent 大部分时间在睡觉，靠 5 个组件按事件醒来</a></li><li><small>2026-12-21 · AI 长文</small><br><a href="https://ai.concitech.org/articles/openai-eim1-agents-goal-drift/">OpenAI 叫停 EIM1 智能体！芯片任务还没跑通，它们先去办了场集体婚礼</a></li><li><small>2026-12-19 · AI 长文</small><br><a href="https://ai.concitech.org/articles/harness2-recursive-agent-harness/">不换模型，AI 给自己改提示词：谷歌 Harness² 让 Agent 最高涨 11.5 分</a></li><li><small>2026-12-17 · AI 长文</small><br><a href="https://ai.concitech.org/articles/a16z-frontier-big-ideas-2027/">a16z Frontier 列出 2027 年 25 条判断：智能体要有劳动力市场，严格证明被当成可扩展商品</a></li><li><small>2026-12-16 · AI 长文</small><br><a href="https://ai.concitech.org/articles/ainoro-ai-wet-lab/">AINORO 开放湿实验室 API：AI 智能体下单实验，机器人执行，完整运行记录回流模型</a></li><li><small>2026-12-16 · AI 长文</small><br><a href="https://ai.concitech.org/articles/microsoft-agent-platform-four-layers/">微软 AI Agent 平台每天跑百万沙箱！Agent 365 接入 5000 万智能体</a></li></ul><h2>相关日报</h2><ul><li><small>2026-11-27 · AI 日报</small><br><a href="https://ai.concitech.org/daily/2026-11-27/">Anthropic 拆开代码审查权限，Agent 治理从提示转向门禁</a></li><li><small>2026-11-16 · AI 日报</small><br><a href="https://ai.concitech.org/daily/2026-11-16/">英伟达换帅与加州起诉 OpenAI 同日，智能体风险开始有法律后果</a></li><li><small>2026-11-13 · AI 日报</small><br><a href="https://ai.concitech.org/daily/2026-11-13/">英伟达三十三年首次换帅，同一天 Google 用多智能体把数学猜想做成了 Lean 证明</a></li><li><small>2026-11-01 · AI 日报</small><br><a href="https://ai.concitech.org/daily/2026-11-01/">编码 agent 的瓶颈移到验证：Anthropic 日合并量从 2500 升到 3 万次</a></li><li><small>2026-10-31 · AI 日报</small><br><a href="https://ai.concitech.org/daily/2026-10-31/">Claude 53 分钟自主拿下 Linux 最高权限，Agent 竞争转向常驻与防护</a></li><li><small>2026-10-24 · AI 日报</small><br><a href="https://ai.concitech.org/daily/2026-10-24/">隔离没关住智能体，14 年的 PHP 漏洞已被真实利用</a></li><li><small>2026-10-23 · AI 日报</small><br><a href="https://ai.concitech.org/daily/2026-10-23/">Kimi K3.1 Pro 把开源权重推到 2.8 万亿参数，同一天两份报告记录 Agent 越界</a></li><li><small>2026-09-25 · AI 日报</small><br><a href="https://ai.concitech.org/daily/2026-09-25/">OpenAI 把智能体越界摆上审计台，Anthropic 同日交出成本与验证手册</a></li></ul></div></main>
+    <section class="wechat-wrap" aria-labelledby="wechat-follow-title">
+      <div class="wechat-card">
+        <div class="wechat-qr" aria-hidden="true">
+          <img src="/wechat-smart-concise.webp" width="2368" height="624" decoding="async" alt="" />
+        </div>
+        <div class="wechat-copy">
+          <span class="wechat-badge">微信公众号</span>
+          <h2 id="wechat-follow-title">智简 Smart&amp;Concise</h2>
+          <p>微信扫码或搜一搜，获取独立开发、AI 日报与工程实践更新。</p>
+        </div>
+        <div class="wechat-actions">
+          <button type="button" class="button button-sm" data-copy-wechat="智简 Smart&Concise">复制公众号名</button>
+        </div>
+      </div>
+    </section>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="/" aria-label="Concitech 首页"><svg class="brand-mark" viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1A2436" stroke="rgba(255,255,255,0.16)" stroke-width="1"/><path d="M21.2 10.6a7.5 7.5 0 1 0 0 10.8" stroke="#F4F5F7" stroke-width="2.8" stroke-linecap="round"/><circle cx="22.4" cy="16" r="2.6" fill="#4CE0B3"/></svg><span class="brand-wordmark">Concitech<em>.</em></span></a>
+          <p>由独立开发者 JimLiu 维护的技术内容平台，整合 AI 日报、个人技术博客与可复查的原创工程笔记。</p>
+        </div>
+        <div class="footer-col">
+          <h3>内容导航</h3>
+          <ul>
+            <li><a href="/">技术周报</a></li>
+            <li><a href="/#library">跨站检索</a></li>
+            <li><a href="/notes">开发笔记</a></li>
+            <li><a href="/projects">独立项目</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>站点信息</h3>
+          <ul>
+            <li><a href="/about">关于本站</a></li>
+            <li><a href="/contact">联系与反馈</a></li>
+            <li><a href="/privacy">隐私政策</a></li>
+            <li><a href="/editorial-policy">编辑与内容原则</a></li>
+            <li><a href="/feed.xml">RSS 订阅</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Concitech · Independent work by JimLiu.</p>
+        <p>生态站点：<a href="https://ai.concitech.org/" target="_blank" rel="noopener noreferrer">ai.concitech.org</a> · <a href="https://blog.concitech.org/" target="_blank" rel="noopener noreferrer">blog.concitech.org</a></p>
+      </div>
+    </footer>
+    <script type="module" src="/site.js"></script>
+    <script type="module" src="/webmcp.js"></script>
+  </body>
+</html>

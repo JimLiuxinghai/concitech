@@ -1,3 +1,4 @@
+import { generate } from './guides.mjs';
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { collect, markup, rss } from './digest.mjs';
 
@@ -30,3 +31,4 @@ writeFileSync('library.json',json);
 writeFileSync('index.html',next);
 writeFileSync('feed.xml',rss(items));
 console.log('Indexed', items.length, 'entries');
+generate(items);

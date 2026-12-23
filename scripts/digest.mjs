@@ -246,7 +246,7 @@ export function markup(items) {
     '<div class="lead-column">',
     '<article class="lead-story">',
     '<div class="lead-meta"><span class="lead-kicker">最新 AI 日报</span><time datetime="' + lead.date + '">' + lead.date + ' · 太平洋时间</time><span>第 ' + daily.length + ' 期归档</span></div>',
-    '<h1><a href="' + escape(lead.url) + '" target="_blank" rel="noopener noreferrer">' + escape(lead.title) + '</a></h1>',
+    '<h2><a href="' + escape(lead.url) + '" target="_blank" rel="noopener noreferrer">' + escape(lead.title) + '</a></h2>',
     leadCover ? '<a class="cover-frame lead-cover" href="' + escape(lead.url) + '" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="' + escape(leadCover) + '" width="1200" height="630" decoding="async" fetchpriority="high" alt="" /></a>' : '',
     leadSummary ? '<p class="lead-summary">' + escape(leadSummary) + '</p>' : '',
     '<div class="lead-footer">',

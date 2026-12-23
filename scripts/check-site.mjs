@@ -1,8 +1,10 @@
+import { routes } from './guides.mjs';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
 const pages = [
+  ...routes.map(route=>({file:route+".html",route:"/"+route,minimumText:350})),
   { file: 'notes/edition-window.html', route: '/notes/edition-window', minimumText: 1200, ads: true, article: true },
   { file: 'index.html', route: '/', minimumText: 900, ads: true },
   { file: 'notes.html', route: '/notes', minimumText: 1200 },

@@ -696,7 +696,7 @@ a:hover .cover-frame img,
   background: var(--vermilion);
 }
 
-.lead-story h1 {
+.lead-story h2 {
   margin: 0 0 18px;
   font-family: var(--font-serif);
   font-size: clamp(1.75rem, 3vw, 2.5rem);
@@ -705,12 +705,12 @@ a:hover .cover-frame img,
   letter-spacing: -0.02em;
 }
 
-.lead-story h1 a {
+.lead-story h2 a {
   text-decoration: none;
   transition: color 0.15s ease;
 }
 
-.lead-story h1 a:hover {
+.lead-story h2 a:hover {
   color: var(--accent);
 }
 
@@ -3315,7 +3315,7 @@ mark {
     display: none;
   }
 
-  .lead-story h1 {
+  .lead-story h2 {
     font-size: 1.68rem;
   }
 
@@ -3440,3 +3440,14 @@ mark {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+.guide-links {display:flex; align-items:center; flex-wrap:wrap; gap:.6rem 1.15rem; font-size:.9rem; padding-block:.85rem}
+.guide-links h1 {font-size:1.25rem; margin:0 auto 0 0}
+.guide {max-width:46rem; margin:1rem auto 5rem; line-height:1.9; overflow-wrap:anywhere}
+.guide h1 {font-size:clamp(1.8rem,5vw,2.7rem); margin:1.4rem 0}
+.guide h2 {margin:2rem 0 .8rem; font-size:1.35rem}
+.guide p,.guide li {margin-bottom:1rem}
+.guide ul {padding:0; list-style:none}
+.guide small {color:var(--muted)}
+.guide a,.guide-links a {text-decoration:underline; text-underline-offset:.22em}
+.guide summary {cursor:pointer}

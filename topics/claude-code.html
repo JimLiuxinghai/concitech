@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Claude Code 开发实践与技术追踪 · Concitech</title>
+    <meta name="description" content="如何给代码任务划定修改范围？以静态博客换主题为例。把长期有效的构建命令和禁止手改的输出目录写进项目说明。把本次要改的文章模板、样例 URL 和验收标准放在任务里。" />
+    <meta name="author" content="JimLiu" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://concitech.org/topics/claude-code" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Concitech" />
+    <meta property="og:title" content="Claude Code 开发实践与技术追踪 · Concitech" />
+    <meta property="og:description" content="如何给代码任务划定修改范围？以静态博客换主题为例。把长期有效的构建命令和禁止手改的输出目录写进项目说明。把本次要改的文章模板、样例 URL 和验收标准放在任务里。" />
+    <meta property="og:url" content="https://concitech.org/topics/claude-code" />
+    <meta property="og:image" content="https://concitech.org/icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Claude Code 开发实践与技术追踪 · Concitech" />
+    <meta name="twitter:description" content="如何给代码任务划定修改范围？以静态博客换主题为例。把长期有效的构建命令和禁止手改的输出目录写进项目说明。把本次要改的文章模板、样例 URL 和验收标准放在任务里。" />
+    <link rel="alternate" type="application/rss+xml" title="Concitech 技术更新" href="/feed.xml" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" href="/icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Serif+SC:wght@600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="text/javascript">
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "y59kdxo6uz");
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳至正文</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Concitech 首页"><svg class="brand-mark" viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14171A"/><path d="M21.2 10.6a7.5 7.5 0 1 0 0 10.8" stroke="#FAF9F6" stroke-width="2.8" stroke-linecap="round"/><circle cx="22.4" cy="16" r="2.6" fill="#3B82F6"/></svg><span class="brand-wordmark">Concitech<em>.</em></span></a>
+        <nav class="site-nav" aria-label="主导航">
+          <a href="/">周报</a>
+          <a href="/notes">笔记</a>
+          <a href="/projects">项目</a>
+          <a href="/about">关于</a>
+          <a href="/contact">联系</a>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="search-trigger" data-open-search aria-label="跨站搜索 (快捷键 /)"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="search-label">搜索</span><kbd class="kbd">/</kbd></button>
+          <a class="icon-btn" href="/feed.xml" aria-label="订阅 RSS" title="RSS 订阅"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 14.5a1 1 0 1 0 2 0 1 1 0 0 0-2 0z" fill="currentColor"/><path d="M5 10.5a4.5 4.5 0 0 1 4.5 4.5M5 6.5a8.5 8.5 0 0 1 8.5 8.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+          <button type="button" class="icon-btn menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="打开菜单"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 6h13M3.5 10h13M3.5 14h13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+      <nav id="mobile-nav" class="mobile-nav" data-open="false" aria-label="移动端导航">
+        <a href="/"><span>周报</span><span aria-hidden="true">→</span></a>
+        <a href="/notes"><span>笔记</span><span aria-hidden="true">→</span></a>
+        <a href="/projects"><span>项目</span><span aria-hidden="true">→</span></a>
+        <a href="/about"><span>关于</span><span aria-hidden="true">→</span></a>
+        <a href="/contact"><span>联系</span><span aria-hidden="true">→</span></a>
+        <div class="mobile-nav-divider"></div>
+        <a href="/#library"><span>跨站检索</span><span aria-hidden="true">→</span></a>
+        <a href="/feed.xml"><span>RSS 订阅</span><span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main id="main" class="site-shell"><div class="guide"><nav class="guide-links" aria-label="周报与专题"><a href="/weekly">周报归档</a><a href="/topics/agents">AI Agent</a><a href="/topics/claude-code">Claude Code</a><a href="/topics/codex">Codex</a><a href="/topics/deepseek">DeepSeek</a><a href="/topics/mcp">MCP</a></nav><h1>Claude Code 开发实践与技术追踪</h1><p>如何给代码任务划定修改范围？以静态博客换主题为例。把长期有效的构建命令和禁止手改的输出目录写进项目说明。把本次要改的文章模板、样例 URL 和验收标准放在任务里。</p><h2>动手验证</h2><p>先要求列出标题从 Markdown 到最终 HTML 的路径。若首页和文章页共用布局，明确只动文章页。生成后对照一篇中文长标题、一篇无摘要的旧文章和首页，检查标题有没有重复拼接站名。</p><p>用 git diff --stat 检查改动范围，再用 git status --short 查新增文件。若出现大批生成文件，先核实部署流程是否跟踪它们，再决定提交哪些文件。</p><h2>深度文章与博客</h2><ul><li><small>2026-12-22 · AI 长文</small><br><a href="https://ai.concitech.org/articles/software-singularity/">Claude Code 负责人：Anthropic 近 100% 代码已由 AI 写，他一年多没手写一行</a></li><li><small>2026-12-18 · AI 长文</small><br><a href="https://ai.concitech.org/articles/testing-coding-agents-osmani/">Anthropic 工程师：Claude Code 九成代码由 Claude 写，没测试只能开 1 个，有测试能开几十个</a></li><li><small>2026-11-24 · AI 长文</small><br><a href="https://ai.concitech.org/articles/google-gemini-api-cli/">谷歌开源 Gemini API CLI！Codex、Claude Code 的终端工具能生图、读 PDF、跑调研</a></li><li><small>2026-11-22 · AI 长文</small><br><a href="https://ai.concitech.org/articles/claude-code-code-mode/">Claude Code 推出 Code Mode！一段 JavaScript 串起工具，长任务有了后台</a></li><li><small>2026-11-06 · AI 长文</small><br><a href="https://ai.concitech.org/articles/mousepods-airpods3-linux-head-tracking/">Claude Code助攻AirPods 3变鼠标！Linux项目开源，突破口是蓝牙MTU</a></li><li><small>2026-10-06 · AI 长文</small><br><a href="https://ai.concitech.org/articles/meta-microsoft-claude-internal-costs/">Meta Claude Code 的 28 天账单超 1 亿美元，微软削减内部预算</a></li><li><small>2026-10-01 · AI 长文</small><br><a href="https://ai.concitech.org/articles/claude-mods-deepseek-harness-plugin-architecture/">Claude Code推出Mods，DeepSeek把整个Agent拆成插件</a></li><li><small>2026-09-24 · AI 长文</small><br><a href="https://ai.concitech.org/articles/paseo-multi-agent-control-plane/">Paseo爆火：一个界面指挥Claude Code、Codex与Copilot</a></li></ul><h2>相关日报</h2><ul><li><small>2026-11-15 · AI 日报</small><br><a href="https://ai.concitech.org/daily/2026-11-15/">黄仁勋离任一周英伟达悬而未决，Qwen4-Max 与 Claude Code Code Mode 同日推进</a></li><li><small>2026-08-08 · AI 日报</small><br><a href="https://ai.concitech.org/daily/2026-08-08/">Google DeepMind 换帅、Brin 回归一线；Claude Code 多会话通信上线</a></li></ul></div></main>
+    <section class="wechat-wrap" aria-labelledby="wechat-follow-title">
+      <div class="wechat-card">
+        <div class="wechat-qr" aria-hidden="true">
+          <img src="/wechat-smart-concise.webp" width="2368" height="624" decoding="async" alt="" />
+        </div>
+        <div class="wechat-copy">
+          <span class="wechat-badge">微信公众号</span>
+          <h2 id="wechat-follow-title">智简 Smart&amp;Concise</h2>
+          <p>微信扫码或搜一搜，获取独立开发、AI 日报与工程实践更新。</p>
+        </div>
+        <div class="wechat-actions">
+          <button type="button" class="button button-sm" data-copy-wechat="智简 Smart&Concise">复制公众号名</button>
+        </div>
+      </div>
+    </section>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="/" aria-label="Concitech 首页"><svg class="brand-mark" viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1A2436" stroke="rgba(255,255,255,0.16)" stroke-width="1"/><path d="M21.2 10.6a7.5 7.5 0 1 0 0 10.8" stroke="#F4F5F7" stroke-width="2.8" stroke-linecap="round"/><circle cx="22.4" cy="16" r="2.6" fill="#4CE0B3"/></svg><span class="brand-wordmark">Concitech<em>.</em></span></a>
+          <p>由独立开发者 JimLiu 维护的技术内容平台，整合 AI 日报、个人技术博客与可复查的原创工程笔记。</p>
+        </div>
+        <div class="footer-col">
+          <h3>内容导航</h3>
+          <ul>
+            <li><a href="/">技术周报</a></li>
+            <li><a href="/#library">跨站检索</a></li>
+            <li><a href="/notes">开发笔记</a></li>
+            <li><a href="/projects">独立项目</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>站点信息</h3>
+          <ul>
+            <li><a href="/about">关于本站</a></li>
+            <li><a href="/contact">联系与反馈</a></li>
+            <li><a href="/privacy">隐私政策</a></li>
+            <li><a href="/editorial-policy">编辑与内容原则</a></li>
+            <li><a href="/feed.xml">RSS 订阅</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Concitech · Independent work by JimLiu.</p>
+        <p>生态站点：<a href="https://ai.concitech.org/" target="_blank" rel="noopener noreferrer">ai.concitech.org</a> · <a href="https://blog.concitech.org/" target="_blank" rel="noopener noreferrer">blog.concitech.org</a></p>
+      </div>
+    </footer>
+    <script type="module" src="/site.js"></script>
+    <script type="module" src="/webmcp.js"></script>
+  </body>
+</html>
